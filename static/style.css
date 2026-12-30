@@ -195,5 +195,8 @@ dialog form{display:grid;gap:16px}
 .login form{display:grid;gap:18px;margin-bottom:20px}
 .login a{color:inherit;font-weight:600;text-underline-offset:3px}
 
+/* A phone held sideways: shrink the note box, so Post note stays on the screen. */
+@media (max-height:500px){.composer textarea{height:max(72px,calc(100dvh - 210px))}}
+@media (max-height:500px) and (min-width:700px){.composer{top:8px}}
 @media (max-width:640px){.boards{padding:20px 16px}.boards>header{flex-wrap:wrap}.boards h1{font-size:32px;width:100%}}
 @media (prefers-reduced-motion:reduce){*,*::backdrop{transition-property:opacity,background-color,visibility!important}.tile:hover{transform:none}}

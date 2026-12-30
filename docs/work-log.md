@@ -166,3 +166,24 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 **AI use**
 
 - Claude Code compared the documents, built the report file, drafted that section and wrote this entry.
+
+## 30 December 2026, Dylan (architecture section and tests)
+
+**Done**
+
+- Drafted the Architecture Design section of the report from the architecture document v3.
+- Ran `infra/network.sh` and `infra/data.sh` on moto, which copies AWS on a laptop. Both finished. Neither has been run on real AWS from the script.
+
+**Changes from the plan**
+
+- Dylan now leads all five tests, and will set up a copy of ClassBoard in their own Learner Lab to learn the setup and practise. The live site stays in Sean's lab.
+
+**Problems and fixes**
+
+- The architecture document says a Network Load Balancer only checks TCP. AWS's documentation says it also supports HTTP and HTTPS checks. The report gives a different reason for choosing the Application Load Balancer.
+- The network diagram still showed the old SSH rule. The report uses a version without that box.
+- `deploy/user-data.sh` has Sean's bucket name fixed in it, so it needs a change before it works in another account. Not fixed yet.
+
+**AI use**
+
+- Claude Code drafted the section, edited the diagram, ran the scripts on moto and wrote this entry.

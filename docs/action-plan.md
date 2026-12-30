@@ -27,10 +27,10 @@ Status is one of: Not started, In progress, Blocked, Done. "Needs" lists the tas
 | 10 | Add the load balancer and Auto Scaling group | Sean | 4 Jan | 9 | Not started |
 | 11 | Create the alarms and dashboard | Dylan | 5 Jan | 10 | In progress: `infra/monitoring.sh` written, not run on AWS yet |
 | 12 | Test every feature through the load balancer, on a phone and projector too, and fix bugs | Wen Pin, Dylan | 6 Jan | 8, 10 | Not started |
-| 13 | Run the failover and data persistence tests | Sean, Dylan | 7 Jan | 11, 12 | Not started |
-| 14 | Run the scaling test | Wen Pin, Sean | 7 Jan | 11, 12 | Not started |
+| 13 | Run the failover and data persistence tests | Dylan, with Sean | 7 Jan | 11, 12 | Not started |
+| 14 | Run the scaling test | Dylan, with Sean | 7 Jan | 11, 12 | Not started |
 | 15 | Run the database restore test | Dylan | 7 Jan | 12 | Not started |
-| 16 | Finish the project report draft | Dylan, checked by all | 8 Jan | 13, 14, 15 | Not started |
+| 16 | Finish the project report draft | Dylan, checked by all | 8 Jan | 13, 14, 15 | In progress: `docs/report/`, first drafts of Architecture Design and Security and Monitoring |
 | 17 | Finish the slides | All | 9 Jan | 16 | Not started |
 | 18 | Rehearse the full demo, including a failover | All | 10 Jan | 17 | Not started |
 | 19 | Finish the individual reports | Each member | 9 Jan | 13, 14, 15 | Not started |
@@ -48,7 +48,7 @@ Roles follow the three-person split in the project brief. Wen Pin and Sean swapp
 | --- | --- | --- | --- |
 | Sean Dhirren Jeremiah | Cloud Infrastructure Engineer | Network, startup script, launch template, load balancer, Auto Scaling. Hosts the AWS account | Application |
 | Sah Wen Pin | Application Developer | Flask app, DynamoDB and S3 code, login, tests, load test script | Data and monitoring |
-| Dylan Yeo Jin Yi | Security & Operations Engineer | Alarms, dashboard, restore test, cost tracking, page design, group report draft | Infrastructure |
+| Dylan Yeo Jin Yi | Security & Operations Engineer | Alarms, dashboard, all five tests, cost tracking, page design, group report draft | Infrastructure |
 
 ## Marks still to earn
 
@@ -94,14 +94,16 @@ If time runs out, drop renaming and closing boards first, then the QR code. Keep
 
 ## Tests and evidence
 
+Dylan leads all five tests and practises them in their own Learner Lab first. The final evidence comes from the live site in Sean's lab, so Sean shares the screen for those runs. If a screenshot comes from another lab, the report must say so. Wen Pin still writes the load test script.
+
 Run tests 1 to 4 in one stretch with the same load balancer. The time must be visible in every screenshot.
 
 | Test | What to do | Evidence to capture | Lead | Status |
 | --- | --- | --- | --- | --- |
-| 1. Connectivity | Log in as an owner and open `/diagnostics` | Success page, the test item in DynamoDB, the test object in S3 | Wen Pin | Not started |
-| 2. Data persistence | Add notes, terminate one instance in the console, reload the board | Notes still there, the replacement in the Auto Scaling activity history | Sean | Not started |
-| 3. Failover | With a board open, run `sudo systemctl stop classboard` on one instance | Target marked unhealthy, alarm email, board still working, new instance launched | Sean, Dylan | Not started |
-| 4. Scaling | Send steady Locust traffic to the notes API until average CPU passes 50%, then stop | CPU graph, new instances joining, footer showing new IDs, later scale-in | Wen Pin, Sean | Not started |
+| 1. Connectivity | Log in as an owner and open `/diagnostics` | Success page, the test item in DynamoDB, the test object in S3 | Dylan | Not started |
+| 2. Data persistence | Add notes, terminate one instance in the console, reload the board | Notes still there, the replacement in the Auto Scaling activity history | Dylan | Not started |
+| 3. Failover | With a board open, run `sudo systemctl stop classboard` on one instance | Target marked unhealthy, alarm email, board still working, new instance launched | Dylan | Not started |
+| 4. Scaling | Send steady Locust traffic to the notes API until average CPU passes 50%, then stop | CPU graph, new instances joining, footer showing new IDs, later scale-in | Dylan | Not started |
 | 5. Database restore | Task 15 above | Restored table with the deleted notes, then its deletion | Dylan | Not started |
 
 - **Test 3:** Auto Scaling may replace the instance before the alarm has seen two bad minutes. If no email arrives, suspend the group's `ReplaceUnhealthy` process, repeat the test, and resume it once the email arrives. Say so in the report.

@@ -104,3 +104,24 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 **AI use**
 
 - Google Antigravity helped review the action plan, guide the console steps in `us-east-1`, diagnose the missing S3 route-table association and Access Analyzer banner, organize evidence screenshots, and draft this work log entry. Sean ran all AWS console actions and verified every resource.
+
+## 30 December 2026, Wen Pin (step 4)
+
+**Done**
+
+- Build step 4: Export CSV, the `/diagnostics` page, and the instance ID and Availability Zone at the bottom of every page. The QR code was already done in step 3.
+- Added 13 tests in `tests/test_export.py`. Also checked the export download and `/diagnostics` in Chrome, using a local copy of AWS (moto).
+
+**Changes from the plan**
+
+- Details the architecture document left open: the CSV has three columns (time in UTC, name, note), and the downloaded file is named `classboard-<board_id>.csv`.
+- When the app is not on EC2, the bottom line says "local, not on EC2".
+
+**Problems and fixes**
+
+- Excel can garble Chinese, accents and emoji in a CSV file. The file now starts with a UTF-8 mark that tells Excel how to read it. Not opened in Excel yet.
+- Not tested yet: the export link against a real private bucket, reading the server details on a real EC2 instance (tested with a pretend metadata server that requires the token), Python 3.11 and Gunicorn.
+
+**AI use**
+
+- Claude Code wrote the step 4 code, tests, diagnostics page and this entry, and ran the tests and browser checks.

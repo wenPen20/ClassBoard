@@ -155,7 +155,7 @@ Details are in `docs/work-log.md`. The report must explain each one.
 
 ## Final checklist
 
-- [ ] Project report, with every section above
+- [ ] Project report (`docs/report/`), with every section above. Fill in the student IDs on the cover in a copy outside this repository
 - [ ] Slides submitted before the presentation
 - [ ] Demo rehearsed: use the app, show both servers, trigger a failover
 - [ ] Backup recording of the demo
@@ -167,5 +167,5 @@ Details are in `docs/work-log.md`. The report must explain each one.
 1. Commit your own work under your own Git account. Individual marks are checked against commits, and console clicks leave no record.
 2. Take a screenshot when something works and when it breaks. Name it by task number.
 3. Write down each problem on the day: what happened, the cause and the fix. The reflection is worth 10 marks.
-4. Never commit AWS keys, passwords, email addresses or account IDs. The repository is public.
+4. Never commit AWS keys, passwords, email addresses, account IDs or student IDs. The repository is public.
 5. Record AI use as you go.

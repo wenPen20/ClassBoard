@@ -155,7 +155,7 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 **Done**
 
 - Compared the architecture document v3 with the scripts, the app and the action plan. The network, security groups, tables, bucket settings, secret key and alarm limits match.
-- Started the report in Word, with the cover, headings and a first draft of Security and Monitoring. It is kept outside this public repository because the cover has student IDs.
+- Started the report in Word, with the cover, headings and a first draft of Security and Monitoring. It is in `docs/report/`. Student IDs are replaced with a placeholder there and in the architecture document, because this repository is public.
 - Moved the older architecture document to `docs/archive/` and the style guide to `docs/document-style-guide.md`.
 
 **Changes from the plan**

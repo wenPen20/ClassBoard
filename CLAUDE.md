@@ -85,6 +85,18 @@ Gunicorn does not run on Windows, so run the app locally with `flask --app app r
 
 Shell scripts must keep Linux line endings or they fail on EC2, so `.gitattributes` needs `*.sh text eol=lf`.
 
+## Design
+
+Dylan owns the look and feel. Read `docs/design/research.md` before changing a template or stylesheet. Once `docs/design/DESIGN.md` exists, it is the authority on colour, type, spacing and motion.
+
+- It must feel fast: respond to every press at once, and show a new note immediately instead of waiting for the next poll.
+- Keep animations under 300ms, animate only `transform` and `opacity`, and respect `prefers-reduced-motion`.
+- Design the board for two screens: a projector at the front of a room and a phone in the hand.
+- Plain CSS only. Serve fonts and icons from `static/`, not from another site.
+- Avoid unnecessary labels and descriptions. Let the layout do the explaining.
+- The site runs on HTTP, so `navigator.clipboard` fails once deployed. "Copy link" needs a fallback.
+- Design skills are in `.claude/skills/`, with the same copies in `.agents/skills/` for other agents.
+
 ## AWS facts
 
 - Region `us-east-1`, in an AWS Academy Learner Lab. Custom IAM roles cannot be created there. Instances use `LabInstanceProfile` (LabRole).
@@ -121,6 +133,6 @@ The end-of-session script sets the Auto Scaling group's min and desired to 0 and
 
 REA (Reverse Engineer Anything) adds reverse-engineering tools to Claude Code. ClassBoard does not depend on it.
 
-- Each member who wants it runs `npx rea-agents setup --client claude_code` once in their own terminal, outside this repository, reads the planned changes, then restarts Claude Code. Do not run this for us or approve its prompts.
+- Each member decides whether to install it on their own laptop, from outside this repository: `npx rea-agents setup --client claude_code`. Claude may run this when that member asks, after showing them the planned changes.
 - Do not add it to `requirements.txt`, `deploy/user-data.sh` or the app.
-- Use it only when asked, and only on our own files or software we are allowed to inspect. Never use it to copy another product's code or design, because the project must be original.
+- Use it only when asked, on software we are allowed to inspect. Studying how another product behaves is fine. Copying its code, artwork or visual design is not, because the project must be original.

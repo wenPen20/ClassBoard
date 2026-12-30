@@ -111,6 +111,7 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 
 - Build step 4: Export CSV, the `/diagnostics` page, and the instance ID and Availability Zone at the bottom of every page. The QR code was already done in step 3.
 - Added 13 tests in `tests/test_export.py`. Also checked the export download and `/diagnostics` in Chrome, using a local copy of AWS (moto).
+- Added `docs/runbook.md` with the commands to run, test and deploy the app. Checked the local and test commands in a fresh copy of the project.
 
 **Changes from the plan**
 

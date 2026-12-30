@@ -14,7 +14,7 @@ After=network-online.target
 User=ec2-user
 WorkingDirectory=/opt/classboard
 Environment=AWS_DEFAULT_REGION=us-east-1
-Environment=CLASSBOARD_BUCKET=classboard-exports-<suffix>
+Environment=CLASSBOARD_BUCKET=classboard-exports-g15-2026
 ExecStart=/opt/classboard/venv/bin/gunicorn --workers 2 --bind 0.0.0.0:8000 app:app
 Restart=on-failure
 

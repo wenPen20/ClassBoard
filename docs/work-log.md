@@ -80,3 +80,27 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 **AI use**
 
 - Claude Code wrote the step 3 routes, tests, CSS fix and this entry, and ran the tests and browser checks.
+
+## 30 December 2026, Sean
+
+**Done**
+
+- Ran the Learner Lab service check in `us-east-1`: confirmed EC2 `t3.micro` with `LabInstanceProfile`, SSM Session Manager shell access without SSH, SSM Parameter Store `SecureString` decryption via KMS, S3 and DynamoDB VPC Gateway Endpoints, DynamoDB on-demand tables with PITR, private S3 bucket policy and lifecycle rules, and SNS email topics all work in the lab account.
+- Cleaned up the temporary smoke-test EC2 instance and `/classboard/test-key` parameter after verification.
+- Built the VPC network (`classboard-vpc`, `10.0.0.0/16`) with two public subnets (`10.0.1.0/24` in `us-east-1a` and `10.0.2.0/24` in `us-east-1b`, auto-assign public IPv4 enabled), internet gateway, public route table with S3 and DynamoDB Gateway Endpoints, and `alb-sg` and `app-sg` security groups, all tagged `Project=ClassBoard`.
+- Created the three on-demand DynamoDB tables (`classboard-users`, `classboard-boards` with `owner-index` GSI, and `classboard-notes`) with PITR enabled, the private S3 bucket (`classboard-exports-g15-2026`) with versioning, SSE-S3, HTTPS-only bucket policy and lifecycle rule, `/classboard/secret-key` (`SecureString`) in Parameter Store, and the `classboard-alarms` SNS topic.
+
+**Changes from the plan**
+
+- Set the S3 lifecycle rule (`expire-exports-30d`) to expire current objects after 30 days instead of 7 days (noncurrent versions still deleted after 1 day) so test exports remain visible in the bucket through the viva window.
+
+**Problems and fixes**
+
+- The VPC creation wizard created the S3 Gateway Endpoint (`classboard-vpce-s3`) but did not associate it with `classboard-rtb-public`, leaving only 3 routes instead of 4. Fixed by manually associating `classboard-vpce-s3` with `classboard-rtb-public` under VPC Endpoints and confirming all 4 routes were active.
+- Editing the S3 bucket policy showed an `access-analyzer:ValidatePolicy` authorization error banner in the Learner Lab console. This only affects the optional policy preview checker; clicking Save still applied the HTTPS-only bucket policy cleanly.
+- The 4-hour Learner Lab session timed out between creating `classboard-users` and `classboard-boards`. Restarted the lab session, opened a fresh console tab, and confirmed existing resources were preserved before creating the remaining tables.
+- Not tested yet: DynamoDB point-in-time table restore (planned for Test 5), EC2 app deployment via launch template, load balancer, Auto Scaling, and CloudWatch alarms/dashboard.
+
+**AI use**
+
+- Google Antigravity helped review the action plan, guide the console steps in `us-east-1`, diagnose the missing S3 route-table association and Access Analyzer banner, organize evidence screenshots, and draft this work log entry. Sean ran all AWS console actions and verified every resource.

@@ -1,9 +1,12 @@
 """ClassBoard: a small sticky note board for classrooms."""
 import os
 import re
+import secrets
 from functools import wraps
 
-from flask import Flask, redirect, render_template, request, session, url_for
+import segno
+from flask import Flask, abort, redirect, render_template, request, session, url_for
+from markupsafe import Markup
 from werkzeug.security import check_password_hash, generate_password_hash
 
 import storage
@@ -11,6 +14,8 @@ import storage
 MIN_PASSWORD_LENGTH = 8
 MAX_NAME_LENGTH = 40
 MAX_EMAIL_LENGTH = 254
+MAX_TITLE_LENGTH = 200
+MAX_NOTE_LENGTH = 280
 
 
 def load_secret_key():
@@ -134,12 +139,185 @@ def login():
 
 @app.post("/logout")
 def logout():
-    session.pop("owner_email", None)
-    session.pop("owner_name", None)
+    session.clear()  # classroom computers are shared, so leave nothing behind
     return redirect(url_for("login"))
+
+
+# ---------- The owner's boards ----------
+
+
+def find_board(board_id):
+    """Return the board, or stop with 404 if it does not exist."""
+    return storage.get_board(board_id) or abort(404)
+
+
+def is_owner(board):
+    return session.get("owner_email") == board["owner_email"]
+
+
+def find_own_board(board_id):
+    """Return the board, or stop with 403 if it belongs to another owner."""
+    board = find_board(board_id)
+    if not is_owner(board):
+        abort(403)
+    return board
+
+
+def read_title():
+    """Return the title from the form, or stop with 400 if its length is wrong."""
+    title = " ".join(request.form.get("title", "").split())  # one line, single spaces
+    if not 1 <= len(title) <= MAX_TITLE_LENGTH:
+        abort(400, f"Write a question of 1 to {MAX_TITLE_LENGTH} characters.")
+    return title
+
+
+@app.errorhandler(404)
+def not_found(error):
+    return render_template("not_found.html"), 404
 
 
 @app.get("/boards")
 @login_required
 def boards():
-    return render_template("boards.html")
+    return render_template("boards.html", boards=storage.list_boards(session["owner_email"]))
+
+
+@app.post("/boards")
+@login_required
+def create_board():
+    board = storage.create_board(session["owner_email"], read_title())
+    return redirect(url_for("owner_board", board_id=board["board_id"]))
+
+
+@app.get("/boards/<board_id>")
+@login_required
+def owner_board(board_id):
+    board = find_own_board(board_id)
+    # Built from the address the visitor used, so it still works when the load balancer changes.
+    join_url = f"{request.host_url}b/{board_id}"
+    qr_svg = Markup(segno.make(join_url, micro=False).svg_inline(border=2, omitsize=True))
+    return render_template("board.html", board=board, join_url=join_url, qr_svg=qr_svg)
+
+
+@app.post("/boards/<board_id>/rename")
+@login_required
+def rename_board(board_id):
+    find_own_board(board_id)
+    storage.update_board(board_id, "title", read_title())
+    return redirect(url_for("boards"))
+
+
+@app.post("/boards/<board_id>/close")
+@login_required
+def close_board(board_id):
+    find_own_board(board_id)
+    storage.update_board(board_id, "is_open", False)
+    return redirect(url_for("boards"))
+
+
+@app.post("/boards/<board_id>/reopen")
+@login_required
+def reopen_board(board_id):
+    find_own_board(board_id)
+    storage.update_board(board_id, "is_open", True)
+    return redirect(url_for("boards"))
+
+
+@app.post("/boards/<board_id>/delete")
+@login_required
+def delete_board(board_id):
+    find_own_board(board_id)
+    storage.delete_board(board_id)
+    return redirect(url_for("boards"))
+
+
+# ---------- Joining a board ----------
+
+
+def join_as(name):
+    """Remember a participant in the signed cookie.
+
+    Keep an ID they already have, or they could no longer delete their earlier notes.
+    """
+    session.setdefault("participant_id", secrets.token_hex(16))
+    session["participant_name"] = name
+
+
+@app.get("/b/<board_id>")
+def student_board(board_id):
+    board = find_board(board_id)
+    if "participant_id" not in session:
+        if not is_owner(board):
+            return render_template("join.html", board=board)
+        join_as(session["owner_name"])  # the owner already has a name
+    return render_template("student.html", board=board, participant_name=session["participant_name"])
+
+
+@app.post("/b/<board_id>/join")
+def join_board(board_id):
+    board = find_board(board_id)
+    name = request.form.get("display_name", "").strip()
+    if not 1 <= len(name) <= MAX_NAME_LENGTH:
+        error = f"Enter a name of 1 to {MAX_NAME_LENGTH} characters."
+        return render_template("join.html", board=board, error=error, name=name), 400
+    join_as(name)
+    return redirect(url_for("student_board", board_id=board_id))
+
+
+# ---------- Notes, called by static/board.js ----------
+
+
+def can_delete(note, board):
+    """Owners can delete any note. Participants can delete their own while the board is open."""
+    if is_owner(board):
+        return True
+    return board["is_open"] and note["participant_id"] == session.get("participant_id")
+
+
+def note_for_browser(note, board):
+    """Leave out participant_id, because it decides who may delete the note."""
+    return {
+        "note_id": note["note_id"],
+        "text": note["text"],
+        "author_name": note["author_name"],
+        "can_delete": can_delete(note, board),
+    }
+
+
+@app.get("/api/boards/<board_id>/notes")
+def list_notes(board_id):
+    """Every open page asks for this every 5 seconds."""
+    board = find_board(board_id)
+    return {
+        "title": board["title"],
+        "is_open": board["is_open"],
+        "notes": [note_for_browser(note, board) for note in storage.list_notes(board_id)],
+    }
+
+
+@app.post("/api/boards/<board_id>/notes")
+def create_note(board_id):
+    board = find_board(board_id)
+    if "participant_id" not in session:
+        return {"error": "Join the board first."}, 403
+    if not board["is_open"]:
+        return {"error": "This board is closed."}, 403
+
+    data = request.get_json(silent=True)
+    text = data.get("text") if isinstance(data, dict) else None
+    text = text.strip() if isinstance(text, str) else ""
+    if not 1 <= len(text) <= MAX_NOTE_LENGTH:
+        return {"error": f"Write 1 to {MAX_NOTE_LENGTH} characters."}, 400
+
+    note = storage.create_note(board_id, text, session["participant_name"], session["participant_id"])
+    return note_for_browser(note, board), 201
+
+
+@app.delete("/api/boards/<board_id>/notes/<note_id>")
+def delete_note(board_id, note_id):
+    board = find_board(board_id)
+    note = storage.get_note(board_id, note_id) or abort(404)
+    if not can_delete(note, board):
+        return {"error": "You cannot delete this note."}, 403
+    storage.delete_note(board_id, note_id)
+    return "", 204

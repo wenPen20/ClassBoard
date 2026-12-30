@@ -1,0 +1,15 @@
+{# Shows whether this server can use DynamoDB and S3. Needs: results, where None means it passed. #}
+{% extends "base.html" %}
+{% from "_parts.html" import server_line with context %}
+{% block title %}Diagnostics - ClassBoard{% endblock %}
+{% block content %}
+<main class="login">
+  <div>
+    <h1>Diagnostics</h1>
+    {% for name, problem in results.items() %}
+    <p{% if problem %} class="error"{% endif %}>{{ name }}: {% if problem %}fail, {{ problem }}{% else %}pass{% endif %}</p>
+    {% endfor %}
+  </div>
+  {{ server_line() }}
+</main>
+{% endblock %}

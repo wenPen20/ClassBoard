@@ -1,10 +1,14 @@
 """ClassBoard: a small sticky note board for classrooms."""
+import csv
+import io
 import os
 import re
 import secrets
 from functools import wraps
+from urllib.request import Request, urlopen
 
 import segno
+from botocore.exceptions import ClientError
 from flask import Flask, abort, redirect, render_template, request, session, url_for
 from markupsafe import Markup
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -16,6 +20,9 @@ MAX_NAME_LENGTH = 40
 MAX_EMAIL_LENGTH = 254
 MAX_TITLE_LENGTH = 200
 MAX_NOTE_LENGTH = 280
+
+# Every EC2 instance can ask this address about itself. It does not exist anywhere else.
+METADATA_URL = "http://169.254.169.254/latest"
 
 
 def load_secret_key():
@@ -36,6 +43,27 @@ def load_secret_key():
         ) from error
 
 
+def load_server_details():
+    """Return this instance's ID and Availability Zone, or "local" when not on EC2.
+
+    Amazon Linux 2023 uses IMDSv2: first ask for a token, then send it with each question.
+    """
+
+    def ask(path, headers, method="GET"):
+        with urlopen(Request(METADATA_URL + path, headers=headers, method=method), timeout=1) as reply:
+            return reply.read().decode()
+
+    try:
+        token = ask("/api/token", {"X-aws-ec2-metadata-token-ttl-seconds": "60"}, method="PUT")
+        headers = {"X-aws-ec2-metadata-token": token}
+        return {
+            "instance_id": ask("/meta-data/instance-id", headers),
+            "availability_zone": ask("/meta-data/placement/availability-zone", headers),
+        }
+    except OSError:  # no answer, or an error reply
+        return {"instance_id": "local", "availability_zone": "not on EC2"}
+
+
 # Gunicorn is started with "app:app", which means the object named app in app.py.
 app = Flask(__name__)
 app.config.update(
@@ -44,6 +72,15 @@ app.config.update(
     SESSION_COOKIE_SAMESITE="Lax",  # other sites cannot send POST requests as our user
     SESSION_COOKIE_SECURE=False,  # the site runs on HTTP, so True would break login
 )
+
+# Read once at startup. It never changes while the server runs, so it is safe to keep in memory.
+SERVER_DETAILS = load_server_details()
+
+
+@app.context_processor
+def server_details():
+    """Give every template instance_id and availability_zone, for the line at the bottom."""
+    return SERVER_DETAILS
 
 
 def login_required(view):
@@ -231,6 +268,51 @@ def delete_board(board_id):
     return redirect(url_for("boards"))
 
 
+def safe_cell(value):
+    """Stop Excel from running a note as a formula. A leading ' makes it plain text."""
+    return "'" + value if value.startswith(("=", "+", "-", "@")) else value
+
+
+def notes_to_csv(notes):
+    """Return the notes as a CSV file."""
+    file = io.StringIO()
+    writer = csv.writer(file)
+    writer.writerow(["Time (UTC)", "Name", "Note"])
+    for note in notes:
+        time = note["created_at"][:19].replace("T", " ")  # a form Excel reads as a date
+        writer.writerow([time, safe_cell(note["author_name"]), safe_cell(note["text"])])
+    # "utf-8-sig" adds a mark at the start, or Excel would garble accents, Chinese and emoji.
+    return file.getvalue().encode("utf-8-sig")
+
+
+@app.post("/api/boards/<board_id>/export")
+def export_board(board_id):
+    """Save the notes in S3 and return a download link. Called by static/board.js."""
+    find_own_board(board_id)
+    return {"url": storage.save_export(board_id, notes_to_csv(storage.list_notes(board_id)))}
+
+
+# ---------- Diagnostics ----------
+
+
+def run_check(check):
+    """Return None if the check passes, or a short reason if it fails."""
+    try:
+        check()
+    except Exception as error:  # whatever went wrong, show it as a fail instead of an error page
+        app.logger.exception("Diagnostics check failed")  # the full details go to the server's log
+        return error.response["Error"]["Code"] if isinstance(error, ClientError) else type(error).__name__
+    return None
+
+
+@app.get("/diagnostics")
+@login_required
+def diagnostics():
+    """Show whether this instance can write to and read from DynamoDB and S3."""
+    results = {"DynamoDB": run_check(storage.check_dynamodb), "S3": run_check(storage.check_s3)}
+    return render_template("diagnostics.html", results=results)
+
+
 # ---------- Joining a board ----------
 
 
@@ -292,6 +374,7 @@ def list_notes(board_id):
         "title": board["title"],
         "is_open": board["is_open"],
         "notes": [note_for_browser(note, board) for note in storage.list_notes(board_id)],
+        **SERVER_DETAILS,
     }
 
 

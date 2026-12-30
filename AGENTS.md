@@ -14,13 +14,14 @@ The submitted architecture document is our plan and reference point, not a fixed
 4. Run the tests before saying a step is done. If something was not tested, say so.
 5. Commit only when asked, with a clear message, under the Git account of the person at the keyboard. Never push to `deploy` unless asked.
 6. Never create, change or delete AWS resources yourself. Write the script or give the command, and we will run it.
-7. At the end of a session, add an entry to `docs/work-log.md`: date, who, what was done, problems and fixes, and what AI was used for. The report needs all of these.
+7. `docs/action-plan.md` holds the tasks, owners, due dates and statuses. Read it at the start of a session. When a task starts, gets stuck or finishes, update its status there, in the same commit as the work. Mark a task Done only if it was checked, and say what was not tested. Edit that file: do not make a new version or a PDF. Ask before changing an owner or a due date.
+8. At the end of a session, add an entry to `docs/work-log.md`: date, who, what was done, problems and fixes, and what AI was used for. The report needs all of these.
 
 | Member | Works on |
 | --- | --- |
 | Wen Pin | Flask app, tests and load test script (`app.py`, `storage.py`, `templates/`, `static/`, `tests/`, `loadtest/`) |
 | Sean | Network, startup script, launch template, load balancer, Auto Scaling (`deploy/`, `infra/`) |
-| Dylan | Page design (`docs/design/`, and the look of `templates/` and `static/`); tables, bucket, secret key, alarms, dashboard (`infra/`) |
+| Dylan | Page design (`docs/design/`, and the look of `templates/` and `static/`); alarms and dashboard (`infra/monitoring.sh`), restore test, cost tracking, group report draft |
 
 ## Stack and layout
 
@@ -36,7 +37,8 @@ requirements-dev.txt   pytest, moto[server], locust
 deploy/user-data.sh    EC2 startup script
 infra/                 AWS CLI scripts we run in CloudShell
 loadtest/locustfile.py
-docs/work-log.md
+docs/action-plan.md    tasks and their status
+docs/work-log.md       what happened in each session
 ```
 
 ## Data

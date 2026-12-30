@@ -126,3 +126,26 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 **AI use**
 
 - Claude Code wrote the step 4 code, tests, diagnostics page and this entry, and ran the tests and browser checks.
+
+## 30 December 2026, Dylan (monitoring and plan)
+
+**Done**
+
+- Wrote `infra/monitoring.sh`: three alarms that email the team, and a dashboard with four graphs. It is run again whenever the load balancer is re-created.
+- Moved the action plan from PDF to `docs/action-plan.md`, so it can be updated instead of replaced, and told AI agents to update it in `AGENTS.md`. Version 3 is in `docs/archive/`.
+
+**Changes from the plan**
+
+- Sean did task 5 (tables, bucket, secret key and email topic), which was Dylan's. Dylan drafts the group report sections in return. Each member still writes their own contribution statement and individual report.
+- The PDF plan gave the cost estimate as $9.94. We follow the architecture document, which says $9.62.
+- The dashboard also shows unhealthy servers and the 95th percentile response time, which the architecture document does not list.
+
+**Problems and fixes**
+
+- Only Sean can open the AWS account that hosts ClassBoard, because a Learner Lab cannot invite other people. Scripts are written by the task owner and run by Sean on a shared screen.
+- The first version of the script stopped after the load balancer was replaced, because it only read the first load balancer in the target group's list. It now checks the whole list.
+- Not tested yet: the script on real AWS, and the alarm emails. It was tested against moto, which copies AWS on a laptop.
+
+**AI use**
+
+- Claude Code wrote the script, tested it on moto, rewrote the plan as Markdown and drafted this entry.

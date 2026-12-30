@@ -1,0 +1,33 @@
+{# The lecturer's projected wall. Needs: board, join_url, qr_svg. #}
+{% extends "base.html" %}
+{% from "_parts.html" import messages, question, server_line, theme_button with context %}
+{% block title %}{{ board.title }} - ClassBoard{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='board.js') }}" defer></script>{% endblock %}
+{% block content %}
+<main class="wall" id="board" data-api="/api/boards/{{ board.board_id }}" data-board="/boards/{{ board.board_id }}" data-owner>
+  <header>
+    {{ question(board.title) }}
+    <nav>{{ theme_button() }}<a class="plain" href="{{ url_for('boards') }}">Your boards</a></nav>
+  </header>
+  <aside class="rail">
+    <button type="button" class="qr" aria-label="Show the QR code full screen">{{ qr_svg }}</button>
+    <p class="scan">{{ 'Scan to add a note' if board.is_open else 'This board is closed' }}</p>
+    <p class="url">{{ join_url }}</p>
+    <div class="tools">
+      <button type="button" class="quiet" id="copy">Copy link</button>
+      <button type="button" class="quiet" id="export">Export CSV</button>
+      <button type="button" class="quiet" id="toggle">{{ 'Close board' if board.is_open else 'Reopen board' }}</button>
+    </div>
+    {{ server_line() }}
+  </aside>
+  <section class="list" aria-label="Notes"><div class="cols"></div></section>
+  {{ messages() }}
+</main>
+
+<dialog id="big" aria-label="Join this board">
+  <h2 class="title">Scan to add a note</h2>
+  {{ qr_svg }}
+  <p>{{ join_url }}</p>
+  <button type="button" class="quiet cancel">Back to notes</button>
+</dialog>
+{% endblock %}

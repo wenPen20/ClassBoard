@@ -1,19 +1,26 @@
 {% extends "base.html" %}
+{% from "_parts.html" import server_line with context %}
 {% block title %}Register - ClassBoard{% endblock %}
 {% block content %}
-<h1>Register</h1>
-<p>Test accounts only. This site uses HTTP, so do not reuse a real password.</p>
-<form method="post" class="stacked">
-  <label>Email
-    <input type="email" name="email" value="{{ email }}" maxlength="254" autocomplete="email" required>
-  </label>
-  <label>Display name
-    <input name="display_name" value="{{ display_name }}" maxlength="40" autocomplete="name" required>
-  </label>
-  <label>Password (at least 8 characters)
-    <input type="password" name="password" minlength="8" autocomplete="new-password" required>
-  </label>
-  <button>Register</button>
-</form>
-<p>Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+<main class="login">
+  <div>
+    <h1>Register</h1>
+    <form method="post">
+      <p>Test accounts only. This site uses HTTP, so do not reuse a real password.</p>
+      <label class="field">Email
+        <input type="email" name="email" value="{{ email }}" maxlength="254" autocomplete="email" required>
+      </label>
+      <label class="field">Display name
+        <input name="display_name" value="{{ display_name }}" maxlength="40" autocomplete="name" required>
+      </label>
+      <label class="field">Password (at least 8 characters)
+        <input type="password" name="password" minlength="8" autocomplete="new-password" required>
+      </label>
+      {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+      <button class="primary">Register</button>
+    </form>
+    <p>Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+  </div>
+  {{ server_line() }}
+</main>
 {% endblock %}

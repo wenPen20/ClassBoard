@@ -1,0 +1,21 @@
+{# Small pieces shared by several pages. #}
+
+{% macro question(title) -%}
+{# Longer questions get smaller text. The sizes are in style.css. #}
+<h1 id="question" data-len="{{ 'short' if title|length <= 60 else 'medium' if title|length <= 120 else 'long' }}">{{ title }}</h1>
+{%- endmacro %}
+
+{% macro server_line() -%}
+<p class="server">{% if instance_id %}{{ instance_id }}, {{ availability_zone }}{% endif %}</p>
+{%- endmacro %}
+
+{% macro theme_button() -%}
+<button type="button" class="icon theme" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+{%- endmacro %}
+
+{# Messages that appear over the notes. board.js shows and hides them. #}
+{% macro messages() -%}
+<button type="button" class="pill"></button>
+<div class="toast" role="status"><span></span><button type="button">Undo</button></div>
+<p class="notice" role="status"></p>
+{%- endmacro %}

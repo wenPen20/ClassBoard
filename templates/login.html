@@ -1,15 +1,22 @@
 {% extends "base.html" %}
+{% from "_parts.html" import server_line with context %}
 {% block title %}Log in - ClassBoard{% endblock %}
 {% block content %}
-<h1>Log in</h1>
-<form method="post" class="stacked">
-  <label>Email
-    <input type="email" name="email" value="{{ email }}" autocomplete="email" required>
-  </label>
-  <label>Password
-    <input type="password" name="password" autocomplete="current-password" required>
-  </label>
-  <button>Log in</button>
-</form>
-<p>No account yet? <a href="{{ url_for('register') }}">Register</a></p>
+<main class="login">
+  <div>
+    <h1>ClassBoard</h1>
+    <form method="post">
+      <label class="field">Email
+        <input type="email" name="email" value="{{ email }}" autocomplete="email" required>
+      </label>
+      <label class="field">Password
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+      <button class="primary">Log in</button>
+    </form>
+    <p>No account yet? <a href="{{ url_for('register') }}">Register</a></p>
+  </div>
+  {{ server_line() }}
+</main>
 {% endblock %}

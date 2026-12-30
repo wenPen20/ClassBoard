@@ -1,0 +1,13 @@
+{# Shown with status 404 when a join link is wrong or the board was deleted. #}
+{% extends "base.html" %}
+{% from "_parts.html" import server_line with context %}
+{% block title %}Board not found - ClassBoard{% endblock %}
+{% block content %}
+<main class="login">
+  <div>
+    <h1>No board at this link</h1>
+    <p>Scan the QR code again, or ask your lecturer for the link.</p>
+  </div>
+  {{ server_line() }}
+</main>
+{% endblock %}

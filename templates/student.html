@@ -1,0 +1,29 @@
+{# The board on a student's phone or laptop. Needs: board, participant_name. #}
+{% extends "base.html" %}
+{% from "_parts.html" import messages, question, server_line with context %}
+{% block title %}{{ board.title }} - ClassBoard{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='board.js') }}" defer></script>{% endblock %}
+{% block content %}
+<main class="student" id="board" data-api="/api/boards/{{ board.board_id }}" data-name="{{ participant_name }}">
+  <div class="scroll">
+    {{ question(board.title) }}
+    <section class="list" aria-label="Notes">
+      <p class="nonotes" hidden>No notes yet.</p>
+      <div class="cols"></div>
+    </section>
+    {{ server_line() }}
+  </div>
+  <div class="addbar">
+    <button type="button" class="primary add"{% if not board.is_open %} hidden{% endif %}>Add note</button>
+    <p class="closed-note"{% if board.is_open %} hidden{% endif %}>This board is closed</p>
+  </div>
+  {{ messages() }}
+  <div class="scrim"></div>
+  <section class="composer" aria-label="Add a note" inert>
+    <header><span>Your note</span><button type="button" class="plain cancel">Cancel</button></header>
+    <textarea aria-label="Your note" placeholder="Up to 280 characters" data-max="280"></textarea>
+    <div class="count" aria-live="polite"></div>
+    <button type="button" class="primary post" disabled>Post note</button>
+  </section>
+</main>
+{% endblock %}

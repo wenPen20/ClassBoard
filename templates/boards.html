@@ -1,6 +1,59 @@
+{# The lecturer's boards. Needs: boards, newest first. #}
 {% extends "base.html" %}
+{% from "_parts.html" import server_line, theme_button with context %}
 {% block title %}Your boards - ClassBoard{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='boards.js') }}" defer></script>{% endblock %}
 {% block content %}
-<h1>Your boards</h1>
-<p>Boards are added in the next build step.</p>
+<main class="boards">
+  <header>
+    <h1>Your boards</h1>
+    <span class="who">{{ session.owner_name }}</span>
+    {{ theme_button() }}
+    <form method="post" action="{{ url_for('logout') }}"><button class="plain">Log out</button></form>
+    <button type="button" class="primary" id="new">New board</button>
+  </header>
+
+  {% if boards %}
+  <div class="tiles">
+    {% for board in boards %}
+    {# Counted from the oldest board, so a new board does not recolour the others. #}
+    <article class="tile{% if not board.is_open %} closed{% endif %}" style="--c: var(--n{{ loop.revindex0 % 4 + 1 }})">
+      <a href="/boards/{{ board.board_id }}">{{ board.title }}</a>
+      <footer>
+        <span>{% if not board.is_open %}Closed, {% endif %}<time datetime="{{ board.created_at }}">{{ board.created_at[:10] }}</time></span>
+        <button type="button" class="icon more" aria-expanded="false" aria-label="Options for {{ board.title }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg></button>
+        <div class="menu">
+          <button type="button" class="rename" data-url="/boards/{{ board.board_id }}/rename" data-title="{{ board.title }}">Rename</button>
+          <form method="post" action="/boards/{{ board.board_id }}/{{ 'close' if board.is_open else 'reopen' }}"><button>{{ 'Close board' if board.is_open else 'Reopen board' }}</button></form>
+          <button type="button" class="delete" data-url="/boards/{{ board.board_id }}/delete">Delete</button>
+        </div>
+      </footer>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>Create a board to get a question, a link and a QR code to share.</p>
+  {% endif %}
+  {{ server_line() }}
+</main>
+
+{# One dialog for both New board and Rename. boards.js sets the words and the address. #}
+<dialog id="ask" aria-labelledby="ask-title">
+  <form method="post" action="/boards">
+    <h2 class="title" id="ask-title">New board</h2>
+    <label class="field">Question for the class
+      <textarea name="title" rows="4" data-max="200" required></textarea>
+    </label>
+    <div class="count" aria-live="polite"></div>
+    <div class="row"><button type="button" class="plain cancel">Cancel</button><button class="primary">Create board</button></div>
+  </form>
+</dialog>
+
+<dialog id="sure" aria-labelledby="sure-title">
+  <form method="post">
+    <h2 class="title" id="sure-title">Delete this board?</h2>
+    <p>Its notes are deleted too. This cannot be undone.</p>
+    <div class="row"><button type="button" class="plain cancel">Keep board</button><button class="primary">Delete board</button></div>
+  </form>
+</dialog>
 {% endblock %}

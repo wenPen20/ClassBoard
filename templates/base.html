@@ -4,21 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}ClassBoard{% endblock %}</title>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/bricolage-grotesque.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {# Runs before the page is drawn, so a dark page never flashes white first. #}
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
+  {% block scripts %}{% endblock %}
 </head>
 <body>
-  <header>
-    <a href="{{ url_for('home') }}">ClassBoard</a>
-    {% if session.owner_email %}
-    <form method="post" action="{{ url_for('logout') }}">
-      <span>{{ session.owner_name }}</span>
-      <button>Log out</button>
-    </form>
-    {% endif %}
-  </header>
-  <main>
-    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
-    {% block content %}{% endblock %}
-  </main>
+{% block content %}{% endblock %}
 </body>
 </html>

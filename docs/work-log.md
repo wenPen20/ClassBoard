@@ -35,6 +35,7 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 - Compared three looks and chose the note wall called Lecture wall. This settles the whiteboard proposal above on the design side: notes are not moved, connected or grouped.
 - Made a clickable mockup of the log in, boards, projector, laptop and phone screens in light and dark: `docs/design/mockups/lecture-wall.html`.
 - Wrote the style guide, `docs/design/DESIGN.md`, and added a Design section to `CLAUDE.md`.
+- Built the real templates, stylesheet and page scripts from the mockup, with fonts in `static/fonts/`. `docs/design/HANDOFF.md` lists the routes they need, and `docs/design/preview.py` runs them with made-up data.
 - Added design skills to `.claude/skills/` and `.agents/skills/`.
 
 **Changes from the plan**
@@ -48,8 +49,8 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 - The first version made the question too small on phones. It is now larger, and shrinks in three steps as the question gets longer.
 - A browser test opened 19 tabs at once, and VS Code crashed. Low memory is the likely cause. The test now opens one tab at a time.
 - REA needed a newer Node.js than the one installed, so it runs on a separate copy.
-- Not tested yet: a real phone, a real projector, the Copy link button, and animation frame rate.
+- Not tested yet: the new pages with the real backend (boards and notes routes do not exist yet), a real phone, a real projector, the Copy link button, and animation frame rate.
 
 **AI use**
 
-- Claude Code did the research, built the mockups, wrote the style guide and this entry, and ran the browser checks. Dylan chose the direction and reviewed the first mockups.
+- Claude Code did the research, built the mockups, wrote the style guide, templates, page scripts and this entry, and ran the tests and browser checks. Dylan chose the direction and reviewed the first mockups.

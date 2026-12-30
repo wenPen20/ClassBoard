@@ -105,11 +105,13 @@ components:
 
 This file decides how ClassBoard looks and moves. It does not change any feature, route, key or limit in `CLAUDE.md`.
 
-- Working example of every screen: `@mockups/lecture-wall.html`
-- Styles to reuse: `@mockups/lecture-wall.css`, except the block marked "Mockup only"
+- The real pages: `templates/` and `static/style.css`. Reuse what is there before adding anything.
+- See them with made-up data: run `python docs/design/preview.py`
+- Routes and values the pages need: `@HANDOFF.md`
+- The original mockup, kept as a record: `@mockups/lecture-wall.html`
 - Why we chose this: `@research.md`
 
-If this file and the mockup disagree, this file wins. Fix the other one.
+If this file and the pages disagree, this file wins. Fix the page.
 
 ## Overview
 
@@ -130,7 +132,7 @@ Use the CSS variables, never a raw colour in a template. The names match the fro
 
 ## Typography
 
-Bricolage Grotesque for headings, Instrument Sans for everything else. The app serves both from `static/`; the Google Fonts link is for the mockup only.
+Bricolage Grotesque for headings, Instrument Sans for everything else. The app serves both from `static/`; the mockup's Google Fonts link must not be copied.
 
 The question shrinks in steps as it gets longer. Put `data-len` on the `<h1>`; it can be worked out in Jinja from the title length.
 
@@ -207,7 +209,7 @@ Smooth means no dropped frames. It does not mean slow: everything stays under 30
 
 **Composer.** The text box is coloured like a note. The counter is hidden until about 70 characters are left. People can type past 280, see "5 over the limit" and trim; the button is off until it fits. The server still checks the limit.
 
-**Copy link.** `navigator.clipboard` does not exist on our HTTP address. Use the fallback in `@mockups/lecture-wall.js`, and confirm with "Link copied" on the button.
+**Copy link.** `navigator.clipboard` does not exist on our HTTP address. Use the fallback in `static/board.js`, and confirm with "Link copied" on the button.
 
 **Board menu.** Rename, Close or Reopen, Delete. Deleting a board asks first, because it cannot be undone.
 
@@ -215,7 +217,7 @@ Smooth means no dropped frames. It does not mean slow: everything stays under 30
 
 **Focus.** Keep the 3px outline on everything the keyboard can reach.
 
-**Not in the mockup yet:** Register, wrong password, wrong join link, lost connection, and the student's view of a closed board. Build them from the parts above.
+**Lost connection.** After two failed polls, say "Connection lost. Trying again." at the top and keep the notes on screen.
 
 ## Do's and Don'ts
 
@@ -225,4 +227,4 @@ Smooth means no dropped frames. It does not mean slow: everything stays under 30
 | Make the question the biggest thing | Add a course name, lecturer name or label above it |
 | Update only the notes that changed | Redraw the board or show a spinner on each poll |
 | Check both themes, a phone and a long question | Check only the short question in light mode |
-| Reuse a component from the mockup | Invent a second style of button, card or dialog |
+| Reuse a component from `style.css` | Invent a second style of button, card or dialog |

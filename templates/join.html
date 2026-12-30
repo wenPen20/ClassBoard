@@ -1,0 +1,21 @@
+{# Asks a student for a name before they see the notes. Needs: board. Optional: error, name. #}
+{% extends "base.html" %}
+{% from "_parts.html" import question, server_line with context %}
+{% block title %}{{ board.title }} - ClassBoard{% endblock %}
+{% block content %}
+<main class="student">
+  <div class="joinpage">
+    <div class="joinbody">
+      {{ question(board.title) }}
+      <form method="post" action="/b/{{ board.board_id }}/join">
+        <label class="field">Your name
+          <input name="display_name" value="{{ name }}" maxlength="40" autocomplete="nickname" required>
+        </label>
+        {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+        <button class="primary">Join board</button>
+      </form>
+    </div>
+    {{ server_line() }}
+  </div>
+</main>
+{% endblock %}

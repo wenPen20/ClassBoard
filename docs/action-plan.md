@@ -1,12 +1,12 @@
 # ClassBoard action plan
 
-Group 15, CSC3074. This file replaces the PDF plans, which are kept in `docs/archive/`. Last updated: 30 December 2026.
+Group 15, CSC3074. This file replaces the PDF plans, which are kept in `docs/archive/`. Last updated: 31 December 2026.
 
 **Keep it current.** Change the status here when a task starts, gets stuck or finishes, in the same commit as the work. What happened, problems and AI use go in `docs/work-log.md`. Names, ports and limits are in `AGENTS.md`.
 
 ## Right now
 
-- **Next:** task 9. The `deploy` branch is on GitHub, so Sean can start the first instance.
+- **Next:** task 11 (run `bash infra/monitoring.sh` in CloudShell on Sean's lab) and task 12 (test every feature through the load balancer). Tasks 9 and 10 are done and verified live across `us-east-1a` and `us-east-1b`.
 - **To confirm:** the exact viva slot, and whether all three of us clicked the confirmation link in the AWS alarm email.
 
 ## Tasks
@@ -17,14 +17,14 @@ Status is one of: Not started, In progress, Blocked, Done. "Needs" lists the tas
 | --- | --- | --- | --- | --- | --- |
 | 1 | Agree the dates, AWS account and repository | All | 30 Dec | | In progress: viva slot not confirmed |
 | 2 | Create the repository with `main` and `deploy` | Wen Pin | 30 Dec | 1 | Done |
-| 3 | Check that the Learner Lab allows every service | Sean, Dylan | 31 Dec | 1 | Done by Sean, except a table restore. The log does not mention the load balancer, Auto Scaling, alarms or dashboard |
+| 3 | Check that the Learner Lab allows every service | Sean, Dylan | 31 Dec | 1 | Done by Sean, except a table restore and CloudWatch alarms/dashboard. Launch template, ALB and Auto Scaling also verified working |
 | 4 | Build the VPC, endpoints and security groups | Sean | 1 Jan | 3 | Done: `infra/network.sh` |
 | 5 | Create the tables, bucket, secret key and email topic | Dylan | 1 Jan | 3 | Done by Sean: `infra/data.sh` |
 | 6 | Build login, boards, joining and notes | Wen Pin | 2 Jan | 2 | Done, tested on laptops only |
-| 7 | Write the startup script | Sean | 2 Jan | 2 | Done, not run on AWS yet |
+| 7 | Write the startup script | Sean | 2 Jan | 2 | Done, verified on AWS |
 | 8 | Add CSV export, `/health`, `/diagnostics` and the server footer | Wen Pin | 4 Jan | 5, 6 | Done, tested on laptops only |
-| 9 | Get the app running on one EC2 instance | Sean | 3 Jan | 4, 7 | Not started, ready to begin |
-| 10 | Add the load balancer and Auto Scaling group | Sean | 4 Jan | 9 | Not started |
+| 9 | Get the app running on one EC2 instance | Sean | 3 Jan | 4, 7 | Done: `classboard-lt` and single EC2 verified via Session Manager (`/health`, server footer, DynamoDB and S3 pass) |
+| 10 | Add the load balancer and Auto Scaling group | Sean | 4 Jan | 9 | Done: `classboard-tg`, `classboard-alb` and `classboard-asg` verified live across `us-east-1a` and `us-east-1b`; scripts in `infra/deploy.sh`, `infra/start-session.sh`, `infra/end-session.sh` (syntax-checked only) |
 | 11 | Create the alarms and dashboard | Dylan | 5 Jan | 10 | In progress: `infra/monitoring.sh` written, not run on AWS yet |
 | 12 | Test every feature through the load balancer, on a phone and projector too, and fix bugs | Wen Pin, Dylan | 6 Jan | 8, 10 | Not started |
 | 13 | Run the failover and data persistence tests | Dylan, with Sean | 7 Jan | 11, 12 | Not started |

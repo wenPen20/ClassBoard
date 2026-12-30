@@ -103,7 +103,7 @@ components:
 
 # ClassBoard design
 
-This file decides how ClassBoard looks and moves. It does not change any feature, route, key or limit in `CLAUDE.md`.
+This file decides how ClassBoard looks and moves. It does not change any feature, route, key or limit in `AGENTS.md`.
 
 - The real pages: `templates/` and `static/style.css`. Reuse what is there before adding anything.
 - See them with made-up data: run `python docs/design/preview.py`

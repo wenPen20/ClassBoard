@@ -1,4 +1,6 @@
-# ClassBoard: instructions for Claude Code
+# ClassBoard: instructions for AI agents
+
+These rules apply to every AI agent in this project, including Claude Code and Antigravity. This is the only rules file. Do not add a `CLAUDE.md` or `CLAUDE.local.md`, because Claude Code would then ignore this one.
 
 ClassBoard is a sticky note board for classrooms (like a small Padlet), running on AWS. It is Group 15's CSC3074 group project. The marks are mostly for the cloud architecture, so keep the app small.
 
@@ -131,8 +133,8 @@ The end-of-session script sets the Auto Scaling group's min and desired to 0 and
 
 ## Optional tool: REA
 
-REA (Reverse Engineer Anything) adds reverse-engineering tools to Claude Code. ClassBoard does not depend on it.
+REA (Reverse Engineer Anything) adds reverse-engineering tools to an AI agent. ClassBoard does not depend on it.
 
-- Each member decides whether to install it on their own laptop, from outside this repository: `npx rea-agents setup --client claude_code`. Claude may run this when that member asks, after showing them the planned changes.
+- Each member decides whether to install it on their own laptop, from outside this repository: `npx rea-agents setup --client claude_code` (for Claude Code). The agent may run this when that member asks, after showing them the planned changes.
 - Do not add it to `requirements.txt`, `deploy/user-data.sh` or the app.
 - Use it only when asked, on software we are allowed to inspect. Studying how another product behaves is fine. Copying its code, artwork or visual design is not, because the project must be original.

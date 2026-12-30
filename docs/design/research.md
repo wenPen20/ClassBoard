@@ -1,6 +1,6 @@
 # ClassBoard design research
 
-30 December 2026, Dylan, with Claude Code. This is input for the style guide, not the style guide itself. We chose the note wall in the Lecture wall look, with a dark theme. Where this file differs from [DESIGN.md](DESIGN.md), DESIGN.md wins. Nothing here changes a feature, route, key or limit in `CLAUDE.md`.
+30 December 2026, Dylan, with Claude Code. This is input for the style guide, not the style guide itself. We chose the note wall in the Lecture wall look, with a dark theme. Where this file differs from [DESIGN.md](DESIGN.md), DESIGN.md wins. Nothing here changes a feature, route, key or limit in `AGENTS.md`.
 
 How to read the evidence: **Seen** means we looked at the live page in a browser. **Read** means the page text was read, not its visuals. **Our call** means a judgement, not a sourced fact.
 

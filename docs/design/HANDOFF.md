@@ -12,7 +12,7 @@ Open http://127.0.0.1:8001/boards as the lecturer and http://127.0.0.1:8001/b/k7
 
 Use `docs/design/mockups/` only to see the intended look. Do not copy code from it: its data is fake, and the real files replace it.
 
-The route names below are a proposal, except those already in `CLAUDE.md` (`/b/<board_id>` and `GET /api/boards/<board_id>/notes`). To change one, change it in the template or script too.
+The route names below are a proposal, except those already in `AGENTS.md` (`/b/<board_id>` and `GET /api/boards/<board_id>/notes`). To change one, change it in the template or script too.
 
 ## Pages
 

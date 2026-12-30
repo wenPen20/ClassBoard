@@ -115,7 +115,7 @@ Dylan drafts the group sections, because Wen Pin and Sean carry most of the buil
 | --- | --- | --- | --- |
 | Architecture Design | Updated diagrams. Reasons for each service, the region and the instance type. What changed since the submitted document | Wen Pin, Sean | Not started |
 | Implementation and Evaluation | Step-by-step deployment guide, and the results of all five tests with logs and screenshots | Sean, Wen Pin | Not started |
-| Security and Monitoring | IAM, security groups, encryption, alarms, dashboard, scaling settings and logic, actual cost against the estimate | Dylan, Sean | Not started |
+| Security and Monitoring | IAM, security groups, encryption, alarms, dashboard, scaling settings and logic, actual cost against the estimate | Dylan, Sean | In progress: first draft, waiting for review and test results |
 | Challenges and Solutions | Real problems from the work log, with cause and fix | All | Not started |
 | Code Documentation | What the code does, credit for outside code and fonts, AI use | Wen Pin | Not started |
 | Individual contribution statement | Own tasks, commits and role | **Each member writes their own** | Not started |
@@ -134,7 +134,9 @@ Dylan drafts the group sections, because Wen Pin and Sean carry most of the buil
 
 ## Cost tracking
 
-The submitted architecture document estimates **$7.68**, or **$9.62** with a safety buffer. The brief asks for $0 to $10, with a maximum of $20.
+The submitted architecture document (v3) estimates **$9.94**, or **$11.88** with a safety buffer. The brief asks for $0 to $10, with a maximum of $20.
+
+The estimate keeps the final load balancer up for 48 hours. Keeping it from submission until a viva on 15 January is about 5 days, which adds about $3. Fewer lab sessions than the 15 in the estimate would offset this.
 
 | Date | Session | Total spend shown in the lab |
 | --- | --- | --- |
@@ -148,6 +150,8 @@ Details are in `docs/work-log.md`. The report must explain each one.
 - Exports are kept for 30 days instead of 7, so they stay visible until the viva.
 - Each page refresh makes two strongly consistent reads instead of one normal read, which costs more.
 - A board's question can be up to 200 characters.
+- We connect to instances with Session Manager. The document planned temporary SSH, which is now only a backup, so its network diagram needs one line changed.
+- Everything runs in Sean's Learner Lab. The document says each member uses their own login.
 
 ## Final checklist
 

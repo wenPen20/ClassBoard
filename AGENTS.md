@@ -39,6 +39,7 @@ infra/                 AWS CLI scripts we run in CloudShell
 loadtest/locustfile.py
 docs/action-plan.md    tasks and their status
 docs/work-log.md       what happened in each session
+docs/document-style-guide.md  format and writing style for the report
 ```
 
 ## Data

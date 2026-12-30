@@ -149,3 +149,20 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 **AI use**
 
 - Claude Code wrote the script, tested it on moto, rewrote the plan as Markdown and drafted this entry.
+
+## 30 December 2026, Dylan (report and document check)
+
+**Done**
+
+- Compared the architecture document v3 with the scripts, the app and the action plan. The network, security groups, tables, bucket settings, secret key and alarm limits match.
+- Started the report in Word, with the cover, headings and a first draft of Security and Monitoring. It is kept outside this public repository because the cover has student IDs.
+- Moved the older architecture document to `docs/archive/` and the style guide to `docs/document-style-guide.md`.
+
+**Changes from the plan**
+
+- The cost estimate is $9.94, or $11.88 with the buffer. The previous entry used $9.62, which came from the older draft.
+- Added two differences to the list in the action plan: Session Manager instead of SSH, and one shared AWS account.
+
+**AI use**
+
+- Claude Code compared the documents, built the report file, drafted that section and wrote this entry.

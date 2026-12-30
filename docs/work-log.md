@@ -69,6 +69,7 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 - Each refresh makes two DynamoDB reads, one for the board (title, open or closed) and one for its notes. The architecture document says one. Both are strongly consistent, so a new note never flickers off the screen, but they cost twice as much as normal reads. We will explain this in the final report.
 - The architecture document is now a reference that we update as we learn, not a fixed design. Changes are recorded here and explained in the final report.
 - Roles settled in action plan v3: Wen Pin and Sean swapped roles. Dylan designs the pages and keeps the tables, bucket, secret key, alarms and dashboard. This replaces the first entry, which gave all the AWS work to Sean. Older plans are in `docs/archive/`.
+- Moved the project rules from `CLAUDE.md` to `AGENTS.md`, because Sean uses Antigravity, which does not read `CLAUDE.md`. Claude Code reads `AGENTS.md` too, from version 2.1.277.
 
 **Problems and fixes**
 

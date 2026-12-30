@@ -113,7 +113,7 @@ Dylan drafts the group sections, because Wen Pin and Sean carry most of the buil
 
 | Section | Must include | Facts from | Status |
 | --- | --- | --- | --- |
-| Architecture Design | Updated diagrams. Reasons for each service, the region and the instance type. What changed since the submitted document | Wen Pin, Sean | Not started |
+| Architecture Design | Updated diagrams. Reasons for each service, the region and the instance type. What changed since the submitted document | Wen Pin, Sean | In progress: first draft, needs the reason for the role swap |
 | Implementation and Evaluation | Step-by-step deployment guide, and the results of all five tests with logs and screenshots | Sean, Wen Pin | Not started |
 | Security and Monitoring | IAM, security groups, encryption, alarms, dashboard, scaling settings and logic, actual cost against the estimate | Dylan, Sean | In progress: first draft, waiting for review and test results |
 | Challenges and Solutions | Real problems from the work log, with cause and fix | All | Not started |

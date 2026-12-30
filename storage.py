@@ -1,10 +1,12 @@
 """All calls to AWS live in this file, so the rest of the app never uses boto3 directly."""
+import os
 import secrets
 import time
 from datetime import datetime, timezone
 from functools import lru_cache
 
 import boto3
+from botocore.config import Config
 from botocore.exceptions import ClientError
 
 REGION = "us-east-1"
@@ -17,6 +19,9 @@ SECRET_KEY_PARAMETER = "/classboard/secret-key"
 JOIN_CODE_LETTERS = "abcdefghjkmnpqrstuvwxyz23456789"
 JOIN_CODE_LENGTH = 8
 
+EXPORT_LINK_SECONDS = 5 * 60
+DIAGNOSTICS_ID = "_diagnostics"  # never a real board, because join codes have no underscore
+
 
 @lru_cache
 def dynamodb():
@@ -26,6 +31,21 @@ def dynamodb():
     write "abc" instead of {"S": "abc"}.
     """
     return boto3.resource("dynamodb", region_name=REGION).meta.client
+
+
+@lru_cache
+def s3():
+    """Return one shared S3 client.
+
+    s3v4 is the current way to sign links. Without it, boto3 can use an old way that
+    new buckets reject.
+    """
+    return boto3.client("s3", region_name=REGION, config=Config(signature_version="s3v4"))
+
+
+def bucket():
+    """Return the export bucket's name, which the startup script sets."""
+    return os.environ["CLASSBOARD_BUCKET"]
 
 
 def now_iso():
@@ -197,3 +217,45 @@ def list_notes(board_id):
 
 def delete_note(board_id, note_id):
     dynamodb().delete_item(TableName=NOTES_TABLE, Key={"board_id": board_id, "note_id": note_id})
+
+
+# ---------- Exports ----------
+
+
+def save_export(board_id, csv_bytes):
+    """Save a CSV file in the private bucket and return a link that works for 5 minutes."""
+    now = datetime.now(timezone.utc)
+    key = f"exports/{board_id}/{now:%Y%m%dT%H%M%SZ}.csv"
+    s3().put_object(
+        Bucket=bucket(),
+        Key=key,
+        Body=csv_bytes,
+        ContentType="text/csv; charset=utf-8",
+        # Makes the browser download the file instead of opening it over the board.
+        ContentDisposition=f'attachment; filename="classboard-{board_id}.csv"',
+    )
+    # This only signs the address with our own permissions. It does not call AWS.
+    return s3().generate_presigned_url(
+        "get_object", Params={"Bucket": bucket(), "Key": key}, ExpiresIn=EXPORT_LINK_SECONDS
+    )
+
+
+# ---------- Diagnostics ----------
+
+# Both checks use a fixed key, so each run replaces the last one and test data does not pile up.
+
+
+def check_dynamodb():
+    """Write one item and read it back. Any problem raises an error."""
+    key = {"board_id": DIAGNOSTICS_ID, "note_id": "check"}
+    dynamodb().put_item(TableName=NOTES_TABLE, Item={**key, "text": "ok", "created_at": now_iso()})
+    if get_note(**key)["text"] != "ok":
+        raise ValueError("DynamoDB returned the wrong text")
+
+
+def check_s3():
+    """Write one file and read it back. Any problem raises an error."""
+    place = {"Bucket": bucket(), "Key": f"exports/{DIAGNOSTICS_ID}/check.txt"}
+    s3().put_object(**place, Body=b"ok")
+    if s3().get_object(**place)["Body"].read() != b"ok":
+        raise ValueError("S3 returned the wrong text")

@@ -24,9 +24,12 @@ def aws():
     """Give every test its own empty, pretend AWS."""
     with mock_aws():
         storage.dynamodb.cache_clear()
+        storage.s3.cache_clear()
         create_tables(boto3.client("dynamodb", region_name="us-east-1"))
+        boto3.client("s3", region_name="us-east-1").create_bucket(Bucket=os.environ["CLASSBOARD_BUCKET"])
         yield
     storage.dynamodb.cache_clear()
+    storage.s3.cache_clear()
 
 
 @pytest.fixture

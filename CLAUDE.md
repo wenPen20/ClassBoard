@@ -2,7 +2,7 @@
 
 ClassBoard is a sticky note board for classrooms (like a small Padlet), running on AWS. It is Group 15's CSC3074 group project. The marks are mostly for the cloud architecture, so keep the app small.
 
-The submitted architecture document fixes the design. Do not change a name, port, key or limit below without asking. If something has to change, add it to `docs/work-log.md`, because it goes in the report.
+The submitted architecture document is our plan and reference point, not a fixed contract. We update the design as we learn. Still ask before changing a name, port, key or limit below, because the app and the AWS scripts must match. Record every change in `docs/work-log.md`, because it goes in the final report.
 
 ## How to work with us
 
@@ -16,9 +16,9 @@ The submitted architecture document fixes the design. Do not change a name, port
 
 | Member | Works on |
 | --- | --- |
-| Wen Pin | Flask app and tests (`app.py`, `storage.py`, `templates/`, `static/`, `tests/`) |
-| Sean | All AWS work: network, startup script, load balancer, Auto Scaling, tables, bucket, secret key, alarms, dashboard (`deploy/`, `infra/`) |
-| Dylan | Design |
+| Wen Pin | Flask app, tests and load test script (`app.py`, `storage.py`, `templates/`, `static/`, `tests/`, `loadtest/`) |
+| Sean | Network, startup script, launch template, load balancer, Auto Scaling (`deploy/`, `infra/`) |
+| Dylan | Page design (`docs/design/`, and the look of `templates/` and `static/`); tables, bucket, secret key, alarms, dashboard (`infra/`) |
 
 ## Stack and layout
 
@@ -56,7 +56,7 @@ docs/work-log.md
 
 ## What the app does
 
-- **Owners** register and log in with email and password (Werkzeug salted hashes). They create, rename, close and delete boards, delete any note, and export to CSV. Deleting a board also deletes its notes, one `DeleteItem` at a time.
+- **Owners** register and log in with email and password (Werkzeug salted hashes). They create, rename, close and delete boards, delete any note, and export to CSV. A board's title is a question of 1 to 200 characters. Deleting a board also deletes its notes, one `DeleteItem` at a time.
 - **Participants** open `/b/<board_id>`, type a display name only, add notes of 1 to 280 characters and delete only their own. A closed board is read-only for them.
 - **Join link and QR code** are built from the address of the incoming request (`request.host_url`), never a fixed hostname. The load balancer passes the original host through.
 - **Refresh:** the page polls `GET /api/boards/<board_id>/notes` every 5 seconds. The reply includes the notes, the board state, and the instance ID and Availability Zone, which the page shows in the footer.

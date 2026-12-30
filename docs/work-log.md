@@ -187,3 +187,22 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 **AI use**
 
 - Claude Code drafted the section, edited the diagram, ran the scripts on moto and wrote this entry.
+
+## 31 December 2026, Sean (launch template, load balancer and Auto Scaling)
+
+**Done**
+
+- Task 9: Created Launch Template `classboard-lt` (Amazon Linux 2023, `t3.micro`, `8 GiB gp3`, `vockey` backup key pair, `app-sg`, `LabInstanceProfile`, detailed CloudWatch monitoring enabled, IMDSv2 required with hop limit 2, `Project=ClassBoard` tags on instances and volumes, and `deploy/user-data.sh`). Launched one test instance in `us-east-1a`, connected with Session Manager, and verified `/health` (`{"status":"ok"}`), real instance ID and AZ in `/login`, test user registration in `classboard-users`, and `/diagnostics` (`DynamoDB: pass` and `S3: pass`). Terminated the single test instance afterwards.
+- Task 10: Created Target Group `classboard-tg` (HTTP 8000, `/health` every 15s, 2/2 thresholds, 5s timeout, code 200), internet-facing Application Load Balancer `classboard-alb` (`alb-sg`, both public subnets, HTTP 80 forwarding to `classboard-tg`), and Auto Scaling Group `classboard-asg` (`classboard-lt` Latest, both public subnets, ELB health checks, 300s grace period, CloudWatch group metrics enabled, min 2, desired 2, max 4, target tracking at 50% average CPU with 300s warmup).
+- Verified both targets turned healthy in `classboard-tg` (one in `us-east-1a`, one in `us-east-1b`) and confirmed the live ALB URL alternated between both instance IDs and Availability Zones in the page footer.
+- Added `infra/deploy.sh`, `infra/start-session.sh` and `infra/end-session.sh` matching the verified Console configuration and updated task statuses in `docs/action-plan.md`.
+
+**Problems and fixes**
+
+- On the Target Groups list screen, the split-pane preview cached "No registered targets" even after `classboard-asg` reached 2/2 healthy. Opening `classboard-tg` directly showed both targets registered and healthy across `us-east-1a` and `us-east-1b`.
+- The newer EC2 Auto Scaling console moved "Enable group metrics collection within CloudWatch" out of Step 3 into Step 4 under Additional settings. Enabled it on Step 4 and confirmed Monitoring showed Enabled on the review screen.
+- Not tested yet: `infra/deploy.sh`, `infra/start-session.sh` and `infra/end-session.sh` were checked with `bash -n` (syntax only) and have not been run live on AWS yet, because the resources were already created and verified through the Console.
+
+**AI use**
+
+- Google Antigravity guided the Console steps for Tasks 9 and 10, verified screenshots before creation, saved evidence screenshots by task number, wrote `infra/deploy.sh`, `infra/start-session.sh`, `infra/end-session.sh` and this log entry, and ran `bash -n` syntax checks. Sean ran all AWS Console actions and browser/Session Manager checks.

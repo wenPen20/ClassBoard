@@ -54,3 +54,28 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 **AI use**
 
 - Claude Code did the research, built the mockups, wrote the style guide, templates, page scripts and this entry, and ran the tests and browser checks. Dylan chose the direction and reviewed the first mockups.
+
+## 30 December 2026, Wen Pin (step 3)
+
+**Done**
+
+- Build step 3: owners create, rename, close, reopen and delete boards. Students join by link with a display name, add notes and delete their own. Pages refresh every 5 seconds.
+- Connected Dylan's pages to the real routes and tables. The QR code from step 4 is included, because the board page needs it.
+- Added 28 tests in `tests/test_boards.py`. Also checked the pages in Chrome with a lecturer, a student on a phone screen and a student on a laptop.
+
+**Changes from the plan**
+
+- A board's question can be up to 200 characters, to match Dylan's page. Agreed by Wen Pin and Dylan.
+- Each refresh makes two DynamoDB reads, one for the board (title, open or closed) and one for its notes. The architecture document says one. Both are strongly consistent, so a new note never flickers off the screen, but they cost twice as much as normal reads. We will explain this in the final report.
+- The architecture document is now a reference that we update as we learn, not a fixed design. Changes are recorded here and explained in the final report.
+- Roles settled in action plan v3: Wen Pin and Sean swapped roles. Dylan designs the pages and keeps the tables, bucket, secret key, alarms and dashboard. This replaces the first entry, which gave all the AWS work to Sean. Older plans are in `docs/archive/`.
+
+**Problems and fixes**
+
+- On a phone held sideways, the Post note button was below the edge of the screen, so nobody could post. Fixed by making the note box shorter on short screens.
+- One new test failed because it logged in at one address and opened the page at another, and a cookie only works on the address that set it. Fixed the test, not the app.
+- Not tested yet: a real phone, Python 3.11, Gunicorn and real AWS. Export CSV and the server details in the footer belong to step 4.
+
+**AI use**
+
+- Claude Code wrote the step 3 routes, tests, CSS fix and this entry, and ran the tests and browser checks.

@@ -228,3 +228,23 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 **AI use**
 
 - Claude Code wrote the load test, the runbook section and this entry, ran the local checks, and checked Sean's scripts.
+
+## 31 December 2026, Wen Pin (task 12, the part that needs no AWS)
+
+**Done**
+
+- Checked every feature in a browser against moto: register, login, boards, joining, notes, delete and undo, close and reopen, rename, export, `/diagnostics`. One lecturer in Chrome and two simulated phones (Safari's engine and Chrome) used the same board.
+- Checked the wall at four projector sizes and the student page at seven phone sizes, upright and sideways, with 36 notes and a 200-character question.
+- Checked the QR code and join link with an address as long as a real load balancer's. The QR code could be read at every projector size.
+- Opened an exported CSV in Excel. Chinese, accents and emoji were correct, and no note ran as a formula.
+- Added "Try it on a phone" to `docs/runbook.md`.
+
+**Problems and fixes**
+
+- When a board was closed, students still saw Delete on their own notes, although the server refused it. If they loaded the page while the board was closed, Delete did not come back after it reopened. `static/board.js` never updated `can_delete` for notes already on screen. It now does so on every refresh.
+- Excel shows `####` in the time column until the column is made wider. The data is correct, and a CSV file cannot set column widths.
+- Not tested yet: a real phone, a real projector, and anything through the load balancer.
+
+**AI use**
+
+- Claude Code ran the checks, fixed the bug and wrote the runbook section and this entry.

@@ -42,6 +42,18 @@ Press `Ctrl+C` in both terminals to stop. Stopping terminal 1 erases all local a
 
 After changing Python code or a template, stop the app and run the last line again.
 
+### Try it on a phone
+
+The phone and the laptop must be on the same home network. In terminal 2, use this as the last line instead:
+
+```powershell
+.venv\Scripts\python -m flask --app app run --host 0.0.0.0 --port 8000
+```
+
+Run `ipconfig` to find the laptop's IPv4 address. On the laptop, open `http://THAT-ADDRESS:8000` (not `127.0.0.1`, or the QR code will not work on the phone). Create a board, then scan its QR code with the phone.
+
+Anyone on the same network can open the app while it runs, so do not do this on campus or public Wi-Fi. Export CSV works only on the laptop here.
+
 ## Run the tests
 
 ```powershell

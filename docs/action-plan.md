@@ -36,7 +36,7 @@ Status is one of: Not started, In progress, Blocked, Done. "Needs" lists the tas
 | 19 | Finish the individual reports | Each member | 9 Jan | 13, 14, 15 | Not started |
 | 20 | Final check and submission | All | 10 Jan, morning | 16, 17, 19 | Not started |
 
-Also done, outside the numbered list: the page design, stylesheet and page scripts (Dylan).
+Also done, outside the numbered list: the page design, stylesheet and page scripts (Dylan), and the load test script `loadtest/locustfile.py` for task 14 (Wen Pin). The script was tested on a laptop with 20 students, not on AWS yet.
 
 The viva is expected between 11 and 15 January 2027, and reports are due 24 hours before it. All files must be finished on 9 January.
 
@@ -107,7 +107,7 @@ Run tests 1 to 4 in one stretch with the same load balancer. The time must be vi
 | 5. Database restore | Task 15 above | Restored table with the deleted notes, then its deletion | Dylan | Not started |
 
 - **Test 3:** Auto Scaling may replace the instance before the alarm has seen two bad minutes. If no email arrives, suspend the group's `ReplaceUnhealthy` process, repeat the test, and resume it once the email arrives. Say so in the report.
-- **Test 4:** scale-out takes about 3 minutes and scale-in about 15. Record the scale-in beforehand and show the recording in the demo.
+- **Test 4:** follow "Run the load test" in `docs/runbook.md`. Scale-out takes about 3 minutes and scale-in about 15. Record the scale-in beforehand and show the recording in the demo.
 
 ## Project report
 

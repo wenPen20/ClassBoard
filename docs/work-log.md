@@ -206,3 +206,25 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 **AI use**
 
 - Google Antigravity guided the Console steps for Tasks 9 and 10, verified screenshots before creation, saved evidence screenshots by task number, wrote `infra/deploy.sh`, `infra/start-session.sh`, `infra/end-session.sh` and this log entry, and ran `bash -n` syntax checks. Sean ran all AWS Console actions and browser/Session Manager checks.
+
+## 31 December 2026, Wen Pin (load test script)
+
+**Done**
+
+- Wrote `loadtest/locustfile.py` for test 4. Each pretend student joins a board, posts a note, checks for new notes every 5 seconds and sometimes replaces their own note. The script makes 10 boards and deletes them when it stops.
+- Added "Run the load test" to `docs/runbook.md`.
+- Ran Sean's `infra/` scripts and `infra/monitoring.sh` against moto, which copies AWS on a laptop. After ending and starting a session, the alarms pointed at the new load balancer.
+
+**Changes from the plan**
+
+- The load test uses 10 boards instead of one. DynamoDB limits how fast one board can be read, and the test is about the servers.
+
+**Problems and fixes**
+
+- One refresh used about 13 ms of CPU on a laptop, for a board with 20 to 40 notes. From that we estimate 300 to 700 students to pass 50% CPU on two servers. The real number must come from the test.
+- Each run leaves one unused `loadtest-...@example.com` account in `classboard-users`, because the app has no way to delete accounts.
+- Not tested yet: the load test on AWS, and whether new servers join.
+
+**AI use**
+
+- Claude Code wrote the load test, the runbook section and this entry, ran the local checks, and checked Sean's scripts.

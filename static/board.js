@@ -184,13 +184,22 @@ async function keepPolling() {
 
 function showBoard(board) {
   const latest = board.notes.filter(note => !deletedIds.has(note.note_id));
-  const latestIds = new Set(latest.map(note => note.note_id));
+  const latestById = new Map(latest.map(note => [note.note_id, note]));
   const knownIds = new Set(notes.map(note => note.note_id));
 
   // Notes without an ID are still being sent, so the server does not know them yet.
-  const gone = notes.filter(note => note.note_id && !latestIds.has(note.note_id));
+  const gone = notes.filter(note => note.note_id && !latestById.has(note.note_id));
   notes = notes.filter(note => !gone.includes(note));
   gone.forEach(note => fadeOut(note.element));
+
+  // Closing or reopening the board changes whether students may delete their notes.
+  for (const note of notes) {
+    const saved = latestById.get(note.note_id);
+    if (saved && saved.can_delete !== note.can_delete) {
+      note.can_delete = saved.can_delete;
+      drawFooter(note);
+    }
+  }
 
   const added = latest.filter(note => !knownIds.has(note.note_id));
   notes.push(...added);

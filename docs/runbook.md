@@ -66,6 +66,25 @@ curl -s localhost:8000/health
 
 It should print `{"status":"ok"}`.
 
+## Run the load test
+
+This is for Test 4 (scaling). Only run it on our own site, with the lab session started and both servers healthy. Use the address that `start-session.sh` prints.
+
+```powershell
+.venv\Scripts\python -m locust -f loadtest\locustfile.py --host http://PASTE-THE-ADDRESS-HERE
+```
+
+1. Open http://localhost:8089. Enter 200 users and a ramp up of 5, then start.
+2. Watch **Average CPU** on the ClassBoard dashboard in CloudWatch. It is about 2 minutes behind.
+3. Every 3 minutes, press **Edit** and add 100 users, until CPU stays between 55% and 65%. We expect that to take 300 to 700 users.
+4. Stop adding users there. If the servers are too busy to answer health checks, Auto Scaling replaces them instead of only adding more.
+5. Keep it running for at least 10 more minutes. The terminal prints `New server answered` when each new server joins.
+6. Press **Stop** and wait for `Servers that answered` in the terminal before pressing `Ctrl+C`. The script is deleting its boards. Scaling back in takes about 15 minutes.
+
+The terminal also prints a link to one of the test boards. Open it to see the notes and the server line change.
+
+Each run leaves one unused account, `loadtest-...@example.com`, in the users table.
+
 ## If something goes wrong
 
 | What you see | What to do |

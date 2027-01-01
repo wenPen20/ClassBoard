@@ -26,7 +26,7 @@ Status is one of: Not started, In progress, Blocked, Done. "Needs" lists the tas
 | 9 | Get the app running on one EC2 instance | Sean | 3 Jan | 4, 7 | Done: `classboard-lt` and single EC2 verified via Session Manager (`/health`, server footer, DynamoDB and S3 pass) |
 | 10 | Add the load balancer and Auto Scaling group | Sean | 4 Jan | 9 | Done: `classboard-tg`, `classboard-alb` and `classboard-asg` verified live across `us-east-1a` and `us-east-1b`; scripts in `infra/deploy.sh`, `infra/start-session.sh`, `infra/end-session.sh` (syntax-checked only) |
 | 11 | Create the alarms and dashboard | Dylan | 5 Jan | 10 | In progress: `infra/monitoring.sh` written, not run on AWS yet |
-| 12 | Test every feature through the load balancer, on a phone and projector too, and fix bugs | Wen Pin, Dylan | 6 Jan | 8, 10 | In progress: every feature checked on a laptop with simulated phone and projector sizes, one bug fixed. Still to do: a real phone and projector, and the load balancer |
+| 12 | Test every feature through the load balancer, on a phone and projector too, and fix bugs | Wen Pin, Dylan | 6 Jan | 8, 10 | In progress: every feature checked on a laptop with simulated phone and projector sizes, one bug fixed. Joining and posting work on a real phone. Still to do: a real projector, and the load balancer |
 | 13 | Run the failover and data persistence tests | Dylan, with Sean | 7 Jan | 11, 12 | Not started |
 | 14 | Run the scaling test | Dylan, with Sean | 7 Jan | 11, 12 | Not started |
 | 15 | Run the database restore test | Dylan | 7 Jan | 12 | Not started |

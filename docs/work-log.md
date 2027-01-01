@@ -248,3 +248,19 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 **AI use**
 
 - Claude Code ran the checks, fixed the bug and wrote the runbook section and this entry.
+
+## 2 January 2027, Wen Pin (real phone test)
+
+**Done**
+
+- Ran the app on a laptop and joined from a real phone on the same home network by scanning the QR code. The phone joined, posted a note and kept refreshing every 5 seconds. The laptop's next refresh, 4 seconds after the post, included the note.
+- Joined from a private window in a second browser as well.
+
+**Problems and fixes**
+
+- At first the phone said that `127.0.0.1` refused to connect. The board was open at `127.0.0.1` on the laptop, and the QR code uses the address in the lecturer's browser. Starting the app with `--host 0.0.0.0` and opening it at the laptop's network address fixed it. This cannot happen on AWS, where everyone uses the load balancer's address.
+- Not tested yet: deleting a note on a real phone, a real projector, and anything through the load balancer.
+
+**AI use**
+
+- Claude Code found the cause, read the app's log and wrote this entry. Wen Pin did the phone test.

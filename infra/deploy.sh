@@ -194,18 +194,30 @@ aws autoscaling enable-metrics-collection \
   --auto-scaling-group-name "$ASG_NAME" \
   --granularity 1Minute
 
-aws autoscaling put-scaling-policy \
-  --region "$REGION" \
-  --auto-scaling-group-name "$ASG_NAME" \
-  --policy-name cpu-target-50 \
-  --policy-type TargetTrackingScaling \
-  --estimated-instance-warmup 300 \
-  --target-tracking-configuration '{
-    "PredefinedMetricSpecification": {
-      "PredefinedMetricType": "ASGAverageCPUUtilization"
-    },
-    "TargetValue": 50.0
-  }' >/dev/null
+# In a new account, AWS first has to create the role that Auto Scaling uses. Until it is
+# ready, this command fails with ServiceLinkedRoleFailure, so try for 2 minutes.
+for ATTEMPT in $(seq 12); do
+  if aws autoscaling put-scaling-policy \
+    --region "$REGION" \
+    --auto-scaling-group-name "$ASG_NAME" \
+    --policy-name cpu-target-50 \
+    --policy-type TargetTrackingScaling \
+    --estimated-instance-warmup 300 \
+    --target-tracking-configuration '{
+      "PredefinedMetricSpecification": {
+        "PredefinedMetricType": "ASGAverageCPUUtilization"
+      },
+      "TargetValue": 50.0
+    }' >/dev/null; then
+    break
+  fi
+  if [ "$ATTEMPT" = "12" ]; then
+    echo "Stopped: could not add the scaling policy to ${ASG_NAME}." >&2
+    exit 1
+  fi
+  echo "  Auto Scaling is not ready yet. Trying again in 10 seconds..."
+  sleep 10
+done
 
 echo ""
 echo "Deployment setup complete:"

@@ -354,3 +354,50 @@ After Test 4, `bash infra/end-session.sh` was run at 05:16:08 UTC (13:16 Malaysi
 
 - The board and notes counts are the same as before Test 4, so the load test removed its 10 boards and their notes. The extra user is its unused test account.
 - Evidence: `Task11_08_State_After_Second_Shutdown.jpg`.
+
+## Building in a new lab (3 January)
+
+**Purpose:** show that the scripts can build the whole site in an empty account, and try the new logging and Auto Scaling emails on AWS.
+
+**When and where:** Dylan's own Learner Lab, about 17:06 to 17:24 UTC on 2 January (01:06 to 01:24 on 3 January, Malaysia time). Sean's lab was not touched. Scripts from commit `06303e2`, app code from `deploy` at `1ad8f20`.
+
+| Script | Time | Result |
+| --- | --- | --- |
+| `network.sh` | 35 s | Pass |
+| `data.sh` | 41 s | Pass. The point-in-time recovery retry was not needed |
+| `deploy.sh` | 22 s | **Fail** at the scaling policy: `ServiceLinkedRoleFailure`. Everything before it was created. The policy was added by hand a minute later |
+| `monitoring.sh` | 11 s | Pass |
+| `end-session.sh` | | Pass, exit code 0 |
+
+`deploy.sh` now tries the scaling policy again for up to 2 minutes. The fix was tested with an imitation `aws` command only, because the role now exists in this account.
+
+| Check | Actual | Result |
+| --- | --- | --- |
+| Two servers in two zones | `i-0bed50fe9a245690f` (us-east-1a) and `i-00295baa9a288b776` (us-east-1b), both healthy | Pass |
+| `tests/live/check_features.py` | 8 of 8 checks passed, and 20 refreshes were split 10 and 10 | Pass |
+| `/diagnostics` | DynamoDB and S3 both pass | Pass |
+| Logs in CloudWatch | `/classboard/app`, one stream for each server, kept for 14 days | Pass |
+| Log of a terminated server | Still readable, including the stop at 17:13:42 | Pass |
+| Create an IAM role or user | Access denied for both. A policy could be created, and was deleted again | Lab limit confirmed |
+| Policy from Listing 4.1 in the IAM simulator | Allows what the app needs. Denies `Scan`, `DeleteTable`, `s3:DeleteObject`, files outside `exports/` and `ec2:TerminateInstances` | Pass |
+
+**Failover, third run** (app stopped with `systemctl stop` on `i-0bed50fe9a245690f`, normal settings):
+
+| Event | Time (UTC) | After the stop |
+| --- | --- | --- |
+| App stopped | 17:13:42 | 0 s |
+| First and last failed request | 17:13:43 and 17:14:00 | 1 s and 18 s |
+| First logged as unhealthy | 17:14:12 | 30 s |
+| Taken out of service | 17:17:14 | 3 min 32 s |
+| Alarm fires, email sent | 17:18:17 | 4 min 35 s |
+| `i-0e3b329737ad55385` first answers a visitor | 17:18:42 | 5 min 0 s |
+| Alarm back to OK | 17:21:17 | 7 min 35 s |
+| Old server terminated, Auto Scaling email sent | 17:22:56 | 9 min 14 s |
+
+- From the stop until 17:14:12, 4 of 12 requests failed with error 502. After that, none of 147 failed. All 4 notes were in every successful reply.
+- CloudWatch recorded one unhealthy server at 17:14, 17:15 and 17:16, so the alarm had enough readings. It still fired about 2 minutes after the second of those minutes ended.
+- The server was less than 4 minutes old, so it was probably still inside its 300-second grace period. That would explain the slower replacement.
+- The test board `labtest` was added straight to the boards table. Dylan registered the owner account and made a second board.
+- After the end script ran at 17:24:02, the load balancer was gone at 17:25:43 and all servers were terminated by 17:29:46. The tables and logs were kept.
+- Not tested there: scaling, database restore, CSV export and an instance refresh.
+- Evidence: `NewLab_01` to `NewLab_14`.

@@ -364,3 +364,25 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 
 - None of these script changes has run on AWS. On moto, all four setup scripts and both session scripts finished without errors, and the 57 tests pass. moto cannot run the Auto Scaling emails or the startup script, so those two parts have only had their syntax checked. The plan is to build the whole site from the scripts in Dylan's own lab.
 - The live site in Sean's lab still has the old startup script and no Auto Scaling emails.
+
+## 3 January 2027, Dylan (scripts run in a new lab)
+
+**Done**
+
+- Built the whole site from the scripts in Dylan's own Learner Lab, tested it and shut it down. Details are in `docs/test-results.md`, under "Building in a new lab".
+- The new logging and Auto Scaling emails work on AWS. The log of a terminated server can still be read, and the email names the server and the reason.
+- Confirmed that the Learner Lab refuses to create IAM roles and users, which is why the servers use LabRole. Checked the report's least-privilege policy in the IAM simulator.
+
+**Problems and fixes**
+
+- `infra/deploy.sh` stopped at the scaling policy, because AWS was still creating the role for Auto Scaling in the new account. The policy was added by hand, and the script now tries again for up to 2 minutes.
+- The server health command in `docs/commands.md` printed "None" for the zone. It now reads the zone from Auto Scaling.
+
+**AI use**
+
+- Claude Code ran the scripts and tests in Dylan's signed-in browser with Dylan's approval, fixed the script, took the screenshots and wrote this entry. Dylan confirmed the email subscription, registered the test account and made a board.
+
+**Not done yet**
+
+- The live site in Sean's lab still has the old startup script and no Auto Scaling emails.
+- The new retry in `infra/deploy.sh` has been tested only with an imitation `aws` command.

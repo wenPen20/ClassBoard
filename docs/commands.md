@@ -2,7 +2,7 @@
 
 Every command needed to build ClassBoard on AWS and repeat the five tests. The results are in `docs/test-results.md`. Commands for running the app on a laptop are in `docs/runbook.md`.
 
-**How this was made:** the test commands come from the logs of the sessions on 1 and 2 January 2027. They are tidied here: server IDs, times and addresses became variables, and helper commands typed during the tests became `infra/watch.sh` and the two scripts in `tests/live/`. Sections 2, 10 and 11 say where a command has not been run on AWS yet.
+**How this was made:** the test commands come from the logs of the sessions on 1 and 2 January 2027. They are tidied here: server IDs, times and addresses became variables, and helper commands typed during the tests became `infra/watch.sh` and the two scripts in `tests/live/`. Section 11 has not been run on AWS yet.
 
 **Where to run them:** CloudShell in the AWS console (`us-east-1`), unless a heading says laptop.
 
@@ -20,7 +20,7 @@ BOARD=paste-the-board-code           # the last part of the join link
 
 ## 2. Build everything in a new lab
 
-`network.sh`, `data.sh` and `deploy.sh` have been run only on moto so far.
+All four scripts were run in Dylan's own Learner Lab on 3 January 2027. The results are in `docs/test-results.md`, under "Building in a new lab".
 
 ```bash
 git clone https://github.com/wenPen20/ClassBoard.git && cd ClassBoard
@@ -31,6 +31,23 @@ bash infra/monitoring.sh
 ```
 
 Click the link in the AWS confirmation email, or no alarm emails will arrive. Each script stops at the first error. Do not run it again straight away: check what it already created first.
+
+The Learner Lab refuses to create IAM roles and users. To see this for yourself:
+
+```bash
+aws iam create-user --user-name classboard-viewer-test   # AccessDenied
+```
+
+**Check an IAM policy without using it.** Save the policy from Listing 4.1 of the report as `policy.json`, with the real account ID and bucket name. The simulator only reads:
+
+```bash
+ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+POLICY=$(python3 -c 'import json; print(json.dumps([open("policy.json").read()]))')
+aws iam simulate-custom-policy --policy-input-list "$POLICY" \
+  --action-names dynamodb:GetItem dynamodb:Query dynamodb:Scan dynamodb:DeleteTable \
+  --resource-arns arn:aws:dynamodb:us-east-1:$ACCOUNT:table/classboard-notes \
+  --query 'EvaluationResults[].[EvalActionName,EvalDecision]' --output table
+```
 
 ## 3. Start and end a lab session
 
@@ -45,7 +62,9 @@ bash infra/end-session.sh --keep-alb   # keeps the site address
 ```bash
 # Servers behind the load balancer
 aws elbv2 describe-target-health --target-group-arn $TG \
-  --query 'TargetHealthDescriptions[].[Target.Id,Target.AvailabilityZone,TargetHealth.State,TargetHealth.Reason]' --output table
+  --query 'TargetHealthDescriptions[].[Target.Id,TargetHealth.State,TargetHealth.Reason]' --output table
+aws autoscaling describe-auto-scaling-instances \
+  --query 'AutoScalingInstances[].[InstanceId,AvailabilityZone,LifecycleState,HealthStatus]' --output table
 
 # Auto Scaling settings and target
 aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names $ASG \
@@ -221,7 +240,7 @@ sudo tail -n 50 /var/log/classboard.log          # servers built with the new st
 sudo tail -n 50 /var/log/cloud-init-output.log   # problems during installation
 ```
 
-In CloudShell, including the logs of servers that are gone (**new, not run on AWS yet**):
+In CloudShell, including the logs of servers that are gone:
 
 ```bash
 aws logs tail /classboard/app --since 1h

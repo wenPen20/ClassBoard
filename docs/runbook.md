@@ -1,5 +1,7 @@
 # ClassBoard runbook
 
+Commands for AWS and the five tests are in `docs/commands.md`.
+
 Commands are for PowerShell on Windows. Run them from the project folder.
 
 ## First time only
@@ -105,4 +107,4 @@ Each run leaves one unused account, `loadtest-...@example.com`, in the users tab
 | `Could not connect to the endpoint URL` | Start terminal 1 |
 | `Internal Server Error` in the browser and `ResourceNotFoundException` in terminal 2 | Terminal 1 was restarted. Run `.venv\Scripts\python tests\create_local.py` again, then register again |
 | `ResourceInUseException` | The tables already exist. Skip `create_local.py` and start the app |
-| `/health` fails on an instance | Run `sudo journalctl -u classboard -n 50 --no-pager` and send Wen Pin the output |
+| `/health` fails on an instance | Run `sudo tail -n 50 /var/log/classboard.log` and send Wen Pin the output. If that file does not exist, the server has the old startup script: run `sudo journalctl -u classboard -n 50 --no-pager` |

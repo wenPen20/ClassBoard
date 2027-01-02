@@ -58,10 +58,21 @@ aws dynamodb create-table \
 echo "Waiting for DynamoDB tables to become active and enabling PITR..."
 for TABLE in classboard-users classboard-boards classboard-notes; do
   aws dynamodb wait table-exists --region "$REGION" --table-name "$TABLE"
-  aws dynamodb update-continuous-backups \
-    --region "$REGION" \
-    --table-name "$TABLE" \
-    --point-in-time-recovery-specification PointInTimeRecoveryEnabled=true >/dev/null
+  # A new table can refuse this for a short time after it becomes active, so try for 2 minutes.
+  for ATTEMPT in $(seq 12); do
+    if aws dynamodb update-continuous-backups \
+      --region "$REGION" \
+      --table-name "$TABLE" \
+      --point-in-time-recovery-specification PointInTimeRecoveryEnabled=true >/dev/null; then
+      break
+    fi
+    if [ "$ATTEMPT" = "12" ]; then
+      echo "Stopped: could not turn on point-in-time recovery for ${TABLE}." >&2
+      exit 1
+    fi
+    echo "  ${TABLE} is not ready for backups yet. Trying again in 10 seconds..."
+    sleep 10
+  done
 done
 
 echo "Creating private S3 bucket ${BUCKET}..."

@@ -341,3 +341,26 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 
 - A real projector, a fourth server, and copying restored notes back into the live table.
 - The lab showed $0.2 of $50 spent after this session. The figure can lag.
+
+## 2 January 2027, Dylan (report review and script fixes)
+
+**Done**
+
+- Had a separate Claude agent review report chapters 1 to 6 as an examiner, then checked its findings against the code, the test records and the AWS documentation.
+- Added `docs/commands.md` with the commands to build the site and repeat the five tests. The helper commands used during the tests became `infra/watch.sh`, `tests/live/check_features.py` and `tests/live/watch_site.py`.
+- `infra/monitoring.sh` now also turns on emails from Auto Scaling when a server is removed or cannot be launched. The unhealthy-host alarm stays quiet when a server is replaced quickly.
+- `deploy/user-data.sh` now writes the app's log to `/var/log/classboard.log` and copies it to CloudWatch Logs (`/classboard/app`, kept for 14 days), so it is not lost with the server.
+
+**Problems and fixes**
+
+- `infra/data.sh` could stop halfway, because a new DynamoDB table can refuse point-in-time recovery for a short time. It now tries again for up to 2 minutes.
+- Running `infra/network.sh` twice would create a second network with the same name. It now stops if one exists.
+
+**AI use**
+
+- Claude Code did the review, wrote the script changes, the helpers and `docs/commands.md`, ran the checks and wrote this entry.
+
+**Not done yet**
+
+- None of these script changes has run on AWS. On moto, all four setup scripts and both session scripts finished without errors, and the 57 tests pass. moto cannot run the Auto Scaling emails or the startup script, so those two parts have only had their syntax checked. The plan is to build the whole site from the scripts in Dylan's own lab.
+- The live site in Sean's lab still has the old startup script and no Auto Scaling emails.

@@ -8,6 +8,14 @@ set -euo pipefail
 REGION="${AWS_DEFAULT_REGION:-us-east-1}"
 TAG_PROJECT="Key=Project,Value=ClassBoard"
 
+# AWS allows two networks with the same name, and the other scripts would not know which to use.
+EXISTING=$(aws ec2 describe-vpcs --region "$REGION" \
+  --filters "Name=tag:Name,Values=classboard-vpc" --query 'length(Vpcs)' --output text)
+if [ "$EXISTING" != "0" ]; then
+  echo "Stopped: classboard-vpc already exists in ${REGION}. Delete it first to start again." >&2
+  exit 1
+fi
+
 echo "Creating VPC classboard-vpc (10.0.0.0/16) in ${REGION}..."
 VPC_ID=$(aws ec2 create-vpc \
   --region "$REGION" \

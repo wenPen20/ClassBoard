@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Creates ClassBoard's three CloudWatch alarms and its dashboard.
+# Creates ClassBoard's three CloudWatch alarms, its dashboard and the Auto Scaling emails.
 # Run in AWS CloudShell after the load balancer and Auto Scaling group exist.
 #
 # Run it again whenever the load balancer is re-created. A new load balancer has a new ID,
@@ -96,7 +96,19 @@ aws cloudwatch put-metric-alarm --region "$REGION" \
   --alarm-actions "$TOPIC_ARN" \
   --tags Key=Project,Value=ClassBoard
 
-# ---------- 3. Dashboard: four graphs, two on each row ----------
+# ---------- 3. Emails from Auto Scaling ----------
+# Auto Scaling often replaces a broken server before the unhealthy-host alarm reaches its
+# 2 minutes, so that alarm can stay quiet. These emails report the replacement itself.
+# They also arrive when a session ends or the group scales in, because servers are removed then.
+
+echo "Turning on emails for removed servers and failed launches..."
+
+aws autoscaling put-notification-configuration --region "$REGION" \
+  --auto-scaling-group-name "$ASG_NAME" \
+  --topic-arn "$TOPIC_ARN" \
+  --notification-types autoscaling:EC2_INSTANCE_TERMINATE autoscaling:EC2_INSTANCE_LAUNCH_ERROR
+
+# ---------- 4. Dashboard: four graphs, two on each row ----------
 
 echo "Creating the dashboard..."
 

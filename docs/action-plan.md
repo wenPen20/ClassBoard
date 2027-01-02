@@ -11,7 +11,7 @@ Group 15, CSC3074. This file replaces the PDF plans, which are kept in `docs/arc
 - **Next:** the slides (task 17), the individual reports (task 19) and the rehearsal (task 18).
 - **On AWS:** the servers and load balancer were shut down on 2 January at 13:16. Everything else is kept. The next session is the rehearsal.
 - **Viva practice:** use `docs/viva-aws-guide.md`.
-- **To confirm:** the exact viva slot.
+- **Viva:** Thursday 14 January 2027, 10:00.
 
 ## Tasks
 
@@ -19,7 +19,7 @@ Status is one of: Not started, In progress, Blocked, Done. "Needs" lists the tas
 
 | No. | Task | Owner | Due | Needs | Status |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Agree the dates, AWS account and repository | All | 30 Dec | | In progress: viva slot not confirmed |
+| 1 | Agree the dates, AWS account and repository | All | 30 Dec | | Done. The viva is on 14 January 2027 at 10:00 |
 | 2 | Create the repository with `main` and `deploy` | Wen Pin | 30 Dec | 1 | Done |
 | 3 | Check that the Learner Lab allows every service | Sean, Dylan | 31 Dec | 1 | Done by Sean, except a table restore and CloudWatch alarms/dashboard. Launch template, ALB and Auto Scaling also verified working |
 | 4 | Build the VPC, endpoints and security groups | Sean | 1 Jan | 3 | Done: `infra/network.sh` |
@@ -42,7 +42,7 @@ Status is one of: Not started, In progress, Blocked, Done. "Needs" lists the tas
 
 Also done, outside the numbered list: the page design, stylesheet and page scripts (Dylan), and the load test script `loadtest/locustfile.py` for task 14 (Wen Pin). It was used for Test 4 on 2 January.
 
-The viva is expected between 11 and 15 January 2027, and reports are due 24 hours before it. All files must be finished on 9 January.
+The viva is on Thursday 14 January 2027 at 10:00, and the lecturer wants the reports and everything else submitted by 10 January. All files must be finished on 9 January.
 
 ## Who does what
 
@@ -148,7 +148,7 @@ Still to take:
 
 The submitted architecture document (v3) estimates **$9.94**, or **$11.88** with a safety buffer. The brief asks for $0 to $10, with a maximum of $20.
 
-The estimate keeps the final load balancer up for 48 hours. Keeping it from submission until a viva on 15 January is about 5 days, which adds about $3. Fewer lab sessions than the 15 in the estimate would offset this.
+The estimate keeps the final load balancer up for 48 hours. Keeping it from 10 January until the viva on 14 January is about 4 days, which adds about $2. Fewer lab sessions than the 15 in the estimate would offset this.
 
 | Date | Session | Total spend shown in the lab |
 | --- | --- | --- |

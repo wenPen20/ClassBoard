@@ -9,9 +9,9 @@ Group 15, CSC3074. This file replaces the PDF plans, which are kept in `docs/arc
 - **Where we are:** the app and the AWS setup are built. All five tests are done. What is left is the documents, the slides and the rehearsal. The site is offline between lab sessions, on purpose.
 - **Now:** report chapters 1, 3, 5 and 6 are drafted on Dylan's laptop and need checking before they go into the Word file.
 - **Next:** the slides (task 17), the individual reports (task 19) and the rehearsal (task 18).
-- **On AWS:** the servers and load balancer were shut down on 2 January at 13:16. Everything else is kept. The next session is the rehearsal, or a projector check if one is available.
+- **On AWS:** the servers and load balancer were shut down on 2 January at 13:16. Everything else is kept. The next session is the rehearsal.
 - **Viva practice:** use `docs/viva-aws-guide.md`.
-- **To confirm:** the exact viva slot, and the lab spend after the 2 January sessions.
+- **To confirm:** the exact viva slot.
 
 ## Tasks
 
@@ -30,7 +30,7 @@ Status is one of: Not started, In progress, Blocked, Done. "Needs" lists the tas
 | 9 | Get the app running on one EC2 instance | Sean | 3 Jan | 4, 7 | Done: `classboard-lt` and single EC2 verified via Session Manager (`/health`, server footer, DynamoDB and S3 pass) |
 | 10 | Add the load balancer and Auto Scaling group | Sean | 4 Jan | 9 | Done: `classboard-tg`, `classboard-alb` and `classboard-asg` verified live across `us-east-1a` and `us-east-1b`; scripts in `infra/deploy.sh`, `infra/start-session.sh`, `infra/end-session.sh`. The two session scripts were run on AWS. `deploy.sh` was syntax-checked only |
 | 11 | Create the alarms and dashboard | Dylan | 5 Jan | 10 | Done: alarms and dashboard run on AWS, and two alarm emails arrived on 2 January |
-| 12 | Test every feature through the load balancer, on a phone and projector too, and fix bugs | Wen Pin, Dylan | 6 Jan | 8, 10 | In progress: every feature checked on a laptop with simulated phone and projector sizes, one bug fixed. Through the load balancer, the main features work, and posting and deleting a note work on a real phone. Still to do: a real projector |
+| 12 | Test every feature through the load balancer, on a phone and projector too, and fix bugs | Wen Pin, Dylan | 6 Jan | 8, 10 | Done: every feature checked on a laptop with simulated phone and projector sizes, one bug fixed. Through the load balancer, the main features work, and posting and deleting a note work on a real phone. Not tested: a real projector, which we decided to leave |
 | 13 | Run the failover and data persistence tests | Dylan, with Sean | 7 Jan | 11, 12 | Done: both passed. With normal settings Auto Scaling replaced the server before the alarm fired, so the alarm email was shown in a second run with replacement paused. Results in `docs/test-results.md` |
 | 14 | Run the scaling test | Dylan, with Sean | 7 Jan | 11, 12 | Done: 2 to 3 servers with about 1,000 simulated students, and back to 2 after 15 quiet minutes. A fourth server was not tested |
 | 15 | Run the database restore test | Dylan | 7 Jan | 12 | Done: 2 deleted notes came back in a new table, which was then deleted. Copying them into the live table was not tested |
@@ -87,9 +87,8 @@ When the session ends, instances stop but other resources can keep charging. Cre
 
 1. Dylan signs in to Sean's lab and starts it.
 2. In CloudShell, run `cd ~/ClassBoard && git pull && bash infra/start-session.sh`, and note the new address. The site is ready in about 2 minutes.
-3. Show a board on a real projector and join it from a phone (task 12).
-4. Rehearse the demo, including a failover (task 18), and record it as a backup.
-5. Run `bash infra/end-session.sh` and write down the spend. For the last session before submission, add `--keep-alb` so the address stays the same.
+3. Rehearse the demo, including a failover (task 18), and record it as a backup.
+4. Run `bash infra/end-session.sh` and write down the spend. For the last session before submission, add `--keep-alb` so the address stays the same.
 
 If time runs out, drop renaming and closing boards first, then the QR code. Keep login, notes, CSV export and the server footer.
 
@@ -156,7 +155,7 @@ The estimate keeps the final load balancer up for 48 hours. Keeping it from subm
 | 30 Dec | Tasks 3 to 5 | Ask Sean |
 | 31 Dec | Tasks 9 and 10 | Ask Sean |
 | 2 Jan | Tasks 11, 13 and 15 | $0.1 of $50 at 01:48, after the shutdown. The figure can lag, so check it again next session |
-| 2 Jan | Task 14 | Not noted yet |
+| 2 Jan | Task 14 | $0.2 of $50 after the shutdown. The figure can lag |
 
 ## Changes from the submitted document
 

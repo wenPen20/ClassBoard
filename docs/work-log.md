@@ -324,7 +324,8 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 
 - Ran `infra/start-session.sh` again, this time after a full shutdown. The site answered in about 2 minutes, with a new address. The alarms and dashboard were updated to the new load balancer.
 - Ran Test 4. With about 1,050 simulated students, average CPU reached 60% and Auto Scaling went from 2 to 3 servers. The new server answered its first visitor 1 min 28 s after that decision. None of the 166,779 requests failed. Auto Scaling went back to 2 servers 15 minutes after the load stopped.
-- Opened the site on a real phone over 5G during the load test, and posted and deleted a note.
+- Scanned the QR code to open the site on a real phone over 5G during the load test, and posted and deleted a note.
+- Checked the Copy link button with the app on a laptop. The clipboard held the right link.
 - Ran `infra/end-session.sh`. Times, numbers and screenshots for everything are in `docs/test-results.md`.
 
 **Problems and fixes**
@@ -334,9 +335,9 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 
 **AI use**
 
-- Dylan started the load test on a laptop and did the phone check. Claude Code ran the session scripts in Dylan's browser with Dylan's approval, raised the number of simulated students, took the screenshots and wrote this entry.
+- Dylan started the load test on a laptop and did the phone check. Claude Code ran the session scripts in Dylan's browser with Dylan's approval, raised the number of simulated students, took the screenshots, checked the Copy link button and wrote this entry.
 
 **Not done yet**
 
 - A real projector, a fourth server, and copying restored notes back into the live table.
-- The total spend after this session.
+- The lab showed $0.2 of $50 spent after this session. The figure can lag.

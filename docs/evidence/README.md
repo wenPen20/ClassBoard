@@ -43,6 +43,7 @@ Curated AWS Console and live-app verification screenshots for Tasks 3, 4, 5, 9, 
 | Task 11 | `Task11_07_StartSession_After_Shutdown.jpg` | `infra/start-session.sh` bringing the site back after a full shutdown |
 | Task 11 | `Task11_08_State_After_Second_Shutdown.jpg` | No servers or load balancer left after the second session, and everything else still there |
 | Task 12 | `Task12_01_Real_Phone_Board.png` | The test board on a real Android phone over 5G, through the load balancer |
+| Task 12 | `Task12_02_Copy_Link.jpg` | "Link copied" after clicking Copy link, with the app on a laptop |
 | Test 1 | `Test1_01` to `Test1_05` (`.jpg`), `Test1_06_Export.csv` | Connectivity: `/diagnostics`, the test item and object, the board open and closed, and the CSV export |
 | Test 2 | `Test2_01` to `Test2_06` (`.jpg`) | Data persistence: 5 notes before, during and after a server is deleted, health timeline, activity history |
 | Test 3 | `Test3_01` to `Test3_08` (`.jpg`) | Failover: app stopped, target unhealthy, recovery, the alarm that stayed at OK, activity history, final state, dashboard |

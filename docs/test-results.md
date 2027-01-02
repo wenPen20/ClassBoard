@@ -49,7 +49,7 @@ Facts recorded during the tests on the live site in Sean's Learner Lab. Times ar
 | `Test1_05_Export_In_S3_And_Email_Confirmed.jpg` | 16:53:57 UTC, visible in the image |
 | `Test1_06_Export.csv` | Exported 16:52:34 UTC |
 
-**Not tested:** a real phone or projector through the load balancer, scanning the QR code with a phone, "Copy link", and deleting a whole board.
+**Not tested:** a real phone or projector through the load balancer, scanning the QR code with a phone, "Copy link", and deleting a whole board. All of these except the projector were checked later: see Test 4, the phone check and the Copy link check.
 
 ## Test 2: data persistence
 
@@ -242,7 +242,11 @@ Dylan approved two more tests after the alarm stayed at OK.
 
 ## Phone check through the load balancer
 
-On 2 January 2027 at about 12:43 Malaysia time, while the load test was running, Dylan opened the test board on a real Android phone over 5G, and posted and deleted a note. Dylan reported that only deletion felt slow on the big screen. This is expected: the phone waits 5 seconds for Undo before it tells the server, and the other screen refreshes every 5 seconds. Evidence: `Task12_01_Real_Phone_Board.png`. A real projector was not tested.
+On 2 January 2027 at about 12:43 Malaysia time, while the load test was running, Dylan scanned the QR code to open the test board on a real Android phone over 5G, and posted and deleted a note. Dylan reported that only deletion felt slow on the big screen. This is expected: the phone waits 5 seconds for Undo before it tells the server, and the other screen refreshes every 5 seconds. Evidence: `Task12_01_Real_Phone_Board.png`. A real projector was not tested.
+
+## Copy link check
+
+On 2 January 2027 at about 14:34 Malaysia time, the "Copy link" button was clicked in Chrome, with the app running on a laptop. The button changed to "Link copied", the clipboard held exactly the join link shown on the page, and the label then changed back. It was not clicked on the AWS site, which runs the same code. Evidence: `Task12_02_Copy_Link.jpg`.
 
 ## Test 5: database restore
 

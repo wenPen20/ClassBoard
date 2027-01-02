@@ -249,6 +249,31 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 
 - Claude Code ran the checks, fixed the bug and wrote the runbook section and this entry.
 
+## 1 January 2027, Dylan (status check)
+
+**Done**
+
+- Read Sean's and Wen Pin's work from 31 December and updated `docs/action-plan.md`. It now has one ordered list for the next lab session, covering tasks 11 to 15.
+- Ran the tests: all 57 passed.
+- Compared Sean's setup notes with the evidence screenshots, to prepare the deployment guide.
+- Wrote `docs/viva-aws-guide.md`: lessons, weak spots and practice questions for each part of the AWS setup.
+- Installed Locust on Dylan's laptop for the scaling test.
+
+**Changes from the plan**
+
+- Dylan no longer builds a practice copy in their own Learner Lab. The tests go straight to the live site in Sean's lab.
+- All three members have finals. Dylan will sign in to Sean's lab and run the remaining AWS work alone, with Claude Code working in the open browser tab. Before this, only Sean used the lab.
+- The lab's account ID and lab email may stay visible in screenshots. Neither is used outside the lab.
+
+**Problems and fixes**
+
+- The setup notes say the servers use Linux kernel 6.12, but the launch template screenshot shows 6.18. Corrected the notes to 6.18.
+- Wen Pin's fix to the Delete buttons is on `main` but not on `deploy` yet.
+
+**AI use**
+
+- Claude Code read the repository, ran the tests, checked the screenshots, updated the plan, and wrote the viva guide and this entry.
+
 ## 2 January 2027, Wen Pin (real phone test)
 
 **Done**
@@ -264,3 +289,54 @@ One entry per session: date, who, what was done, problems and fixes, and what AI
 **AI use**
 
 - Claude Code found the cause, read the app's log and wrote this entry. Wen Pin did the phone test.
+
+## 2 January 2027, Dylan (first session in Sean's lab)
+
+**Done**
+
+- Updated `deploy` to match `main` (`1ad8f20`) before the servers started.
+- Ran `infra/start-session.sh`, its first run on real AWS. It re-created the load balancer, started 2 servers, and ran `infra/monitoring.sh`, which created the three alarms and the dashboard. The site answered within about 2 minutes, with one healthy server in each Availability Zone.
+- Took the missing settings screenshots. The settings they show match the design.
+- Ran Tests 1, 2, 3 and 5. All passed. Times, numbers and screenshots are in `docs/test-results.md`.
+- Received two alarm emails: one from switching an alarm on by hand, and one from a real crash of the app on one server.
+- Deleted the restored copy of the notes table after Test 5.
+- Ran `infra/end-session.sh`, its first run on AWS. It removed the servers and the load balancer, and everything else was still there afterwards.
+- Drafted report chapters 1, 3, 5 and 6 with a list of edits for Chapters 2 and 4. The drafts are on Dylan's laptop, not in this repository. The Word file was not changed.
+
+**Problems and fixes**
+
+- The `classboard-alarms` topic has no subscriptions, so no alarm could send an email. The likely cause is that the confirmation links were never clicked, because AWS removes unconfirmed subscriptions after 48 hours. Dylan then gave an address and confirmed the link.
+- In the first failover test the alarm did not fire, most likely because Auto Scaling removed the broken server first. The test was repeated with `ReplaceUnhealthy` suspended for about 6 minutes, and the alarm fired 5 min 13 s after the crash. The process was then resumed.
+- After a crash, about half of the requests fail with error 502 until the load balancer stops using the server, which took 34 seconds in the first run.
+- Chrome warns that the site is not secure, because it uses HTTP. A trusted certificate needs a domain name that we own, so HTTPS stays a known limitation.
+
+**AI use**
+
+- Claude Code ran the scripts and tests and took the screenshots in Dylan's browser, after Dylan signed in and agreed to it. It also drafted the report chapters. It also merged the plan and work log with Wen Pin's changes and wrote this entry.
+
+**Not done yet**
+
+- Test 4, and a phone and a projector on the live site. The lab showed $0.1 of $50 spent at 01:48, which may not include this session yet.
+
+## 2 January 2027, Dylan (second session in Sean's lab)
+
+**Done**
+
+- Ran `infra/start-session.sh` again, this time after a full shutdown. The site answered in about 2 minutes, with a new address. The alarms and dashboard were updated to the new load balancer.
+- Ran Test 4. With about 1,050 simulated students, average CPU reached 60% and Auto Scaling went from 2 to 3 servers. The new server answered its first visitor 1 min 28 s after that decision. None of the 166,779 requests failed. Auto Scaling went back to 2 servers 15 minutes after the load stopped.
+- Opened the site on a real phone over 5G during the load test, and posted and deleted a note.
+- Ran `infra/end-session.sh`. Times, numbers and screenshots for everything are in `docs/test-results.md`.
+
+**Problems and fixes**
+
+- The runbook said that 300 to 700 simulated students would be enough to pass 50% CPU. It took about 1,000, so the runbook was corrected.
+- A deleted note takes 5 to 10 seconds to disappear from the big screen. This is how the app was designed: the page waits 5 seconds in case the person presses Undo, and the other screens refresh every 5 seconds. Nothing was changed.
+
+**AI use**
+
+- Dylan started the load test on a laptop and did the phone check. Claude Code ran the session scripts in Dylan's browser with Dylan's approval, raised the number of simulated students, took the screenshots and wrote this entry.
+
+**Not done yet**
+
+- A real projector, a fourth server, and copying restored notes back into the live table.
+- The total spend after this session.

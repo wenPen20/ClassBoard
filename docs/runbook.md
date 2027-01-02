@@ -88,7 +88,7 @@ This is for Test 4 (scaling). Only run it on our own site, with the lab session 
 
 1. Open http://localhost:8089. Enter 200 users and a ramp up of 5, then start.
 2. Watch **Average CPU** on the ClassBoard dashboard in CloudWatch. It is about 2 minutes behind.
-3. Every 3 minutes, press **Edit** and add 100 users, until CPU stays between 55% and 65%. We expect that to take 300 to 700 users.
+3. Every 3 minutes, press **Edit** and add users, until CPU stays between 55% and 65%. On 2 January it took about 1,000 users, so go up in steps of 200 to 400 until CPU reaches 45%.
 4. Stop adding users there. If the servers are too busy to answer health checks, Auto Scaling replaces them instead of only adding more.
 5. Keep it running for at least 10 more minutes. The terminal prints `New server answered` when each new server joins.
 6. Press **Stop** and wait for `Servers that answered` in the terminal before pressing `Ctrl+C`. The script is deleting its boards. Scaling back in takes about 15 minutes.

@@ -1,0 +1,5 @@
+﻿Time (UTC),Name,Note
+2027-01-01 16:51:57,Student A,Load balancers spread visitors across servers
+2027-01-01 16:51:57,Student A,Backups let us undo a mistake
+2027-01-01 16:51:57,Student B,"Notes are stored in DynamoDB, not on the servers"
+2027-01-01 16:51:57,Student B,'=1+1 should stay as text in the CSV
